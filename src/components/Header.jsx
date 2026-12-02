@@ -51,29 +51,30 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-light-surface-container-lowest/95 border-b border-light-outline-variant">
-      <div className="max-w-7xl mx-auto px-5 md:px-page-margin h-16 lg:h-20 flex items-center justify-between gap-gutter-lg">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 xl:px-page-margin h-16 md:h-20 flex items-center justify-between gap-gutter-md">
         <Link to="/" onClick={closeMenus} className="flex items-center gap-gutter-md shrink-0">
           <img
             src="/logo.png"
             alt="Deliverance Church International – Utawala Official Logo"
-            className="w-10 h-10 rounded-full object-contain shrink-0 lg:w-12 lg:h-12"
+            className="w-10 h-10 rounded-full object-contain shrink-0 md:w-11 md:h-11 xl:w-12 xl:h-12"
           />
           <span className="flex min-w-0 flex-col">
             <span className="font-title text-[12px] leading-tight text-light-primary sm:text-title-sm">
-              <span className="lg:hidden">Deliverance Church</span>
-              <span className="hidden lg:inline">Deliverance Church International – Utawala</span>
+              <span className="sm:hidden">DC Utawala</span>
+              <span className="hidden sm:inline lg:hidden">Deliverance Church – Utawala</span>
+              <span className="hidden lg:inline xl:hidden">DC Utawala</span>
+              <span className="hidden xl:inline">Deliverance Church International – Utawala</span>
             </span>
             <span className="font-label text-[9px] uppercase tracking-widest text-light-secondary sm:text-label-sm">
-              <span className="lg:hidden">International – Utawala</span>
-              <span className="hidden lg:inline">The Church of Choice</span>
+              <span className="hidden sm:inline">The Church of Choice</span>
             </span>
           </span>
         </Link>
 
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-gutter-md">
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-gutter-sm xl:gap-gutter-md">
           <Link
             to="/"
-            className={`font-label text-label-lg whitespace-nowrap ${pathname === '/' ? 'text-light-primary border-b-2 border-brand-gold pb-1' : 'text-light-on-surface-variant hover:text-light-primary'}`}
+            className={`font-label text-label-md xl:text-label-lg whitespace-nowrap ${pathname === '/' ? 'text-light-primary border-b-2 border-brand-gold pb-1' : 'text-light-on-surface-variant hover:text-light-primary'}`}
           >
             Home
           </Link>
@@ -84,7 +85,7 @@ export default function Header() {
               onClick={() => setIsAboutOpen((open) => !open)}
               aria-expanded={isAboutOpen}
               aria-controls="desktop-about-links"
-              className={`inline-flex items-center gap-1 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ${isAboutPage ? 'text-light-primary border-b-2 border-brand-gold pb-1' : 'text-light-on-surface-variant hover:text-light-primary'}`}
+              className={`inline-flex items-center gap-1 font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change ${isAboutPage ? 'text-light-primary border-b-2 border-brand-gold pb-1' : 'text-light-on-surface-variant hover:text-light-primary'}`}
             >
               About
               <ChevronDown size={16} aria-hidden="true" />
@@ -111,7 +112,7 @@ export default function Header() {
           <Link
             to="/ministries"
             aria-current={pathname === '/ministries' ? 'page' : undefined}
-            className={`font-label text-label-lg whitespace-nowrap ${pathname === '/ministries' ? 'text-light-primary border-b-2 border-brand-gold pb-1' : 'text-light-on-surface-variant hover:text-light-primary'}`}
+            className={`font-label text-label-md xl:text-label-lg whitespace-nowrap ${pathname === '/ministries' ? 'text-light-primary border-b-2 border-brand-gold pb-1' : 'text-light-on-surface-variant hover:text-light-primary'}`}
           >
             Ministries
           </Link>
@@ -119,14 +120,21 @@ export default function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="font-label text-label-lg whitespace-nowrap text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+              className="font-label text-label-md xl:text-label-lg whitespace-nowrap text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-gutter-md shrink-0">
+        <div className="flex items-center gap-gutter-sm shrink-0">
+          <a
+            href="/#involved"
+            onClick={closeMenus}
+            className="lg:hidden inline-flex min-h-11 items-center justify-center rounded-full bg-light-secondary-container px-3.5 text-light-on-secondary-container"
+          >
+            <span className="font-label text-label-md">Give</span>
+          </a>
           <a
             href="/#involved"
             className="hidden lg:inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-brand-gold transition-colors duration-state-change ease-state-change whitespace-nowrap"
@@ -136,7 +144,7 @@ export default function Header() {
           </a>
           <button
             type="button"
-            className="lg:hidden p-2 text-light-on-surface rounded hover:bg-light-surface-container transition-colors"
+            className="lg:hidden min-h-11 min-w-11 p-2 text-light-on-surface rounded hover:bg-light-surface-container transition-colors"
             onClick={() => setIsMobileOpen((open) => !open)}
             aria-label={isMobileOpen ? 'Close navigation' : 'Open navigation'}
             aria-expanded={isMobileOpen}
@@ -150,7 +158,7 @@ export default function Header() {
       {isMobileOpen && (
         <nav
           id="mobile-navigation"
-          className="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-5 md:px-page-margin py-4"
+          className="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-5 sm:px-6 py-4"
           aria-label="Mobile navigation"
         >
           <ul className="space-y-2">
@@ -212,14 +220,6 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a
-            href="/#involved"
-            onClick={closeMenus}
-            className="mt-4 w-full flex items-center justify-center gap-2 bg-light-secondary-container text-light-on-secondary-container rounded-full px-5 py-2.5 font-label text-label-lg hover:bg-brand-gold transition-colors"
-          >
-            <Heart size={16} aria-hidden="true" />
-            Give
-          </a>
         </nav>
       )}
     </header>

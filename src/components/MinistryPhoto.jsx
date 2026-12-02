@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Camera } from 'lucide-react'
 
-export default function MinistryPhoto({ ministry, className = '' }) {
+export default function MinistryPhoto({ ministry, groupType = 'ministry', className = '' }) {
   const [unavailable, setUnavailable] = useState(!ministry.url)
 
   if (unavailable) {
@@ -15,7 +15,7 @@ export default function MinistryPhoto({ ministry, className = '' }) {
   return (
     <img
       src={ministry.url}
-      alt={`${ministry.name} ministry`}
+      alt={`${ministry.name} ${groupType}`}
       loading="lazy"
       onError={() => setUnavailable(true)}
       className={className}

@@ -139,7 +139,7 @@ export default function HeroSlideshow() {
                   Watch Live Service
                 </Button>
                 <Button variant="outline" className="border-2 px-6 md:px-7 py-2.5 md:py-3 text-sm md:text-base">
-                  I'm New Here (Parokia)
+                  I'm New Here (Paroikia)
                 </Button>
               </div>
             </div>

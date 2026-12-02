@@ -43,7 +43,7 @@ export default function LeadershipSection() {
           </article>
 
           {/* Service Schedule */}
-          <div className="lg:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-8 flex flex-col justify-between gap-gutter-lg">
+          <div className="lg:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 lg:p-8 flex flex-col justify-between gap-gutter-lg">
             <div className="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-4">
               <div>
                 <span className="font-label text-label-md uppercase text-light-secondary tracking-widest">
@@ -60,7 +60,7 @@ export default function LeadershipSection() {
 
             <div className="flex flex-col divide-y divide-light-outline-variant">
               {/* Sunday Services */}
-              <div className="py-4 flex items-center justify-between gap-gutter-md">
+              <div className="py-4 flex flex-col gap-gutter-sm md:flex-row md:items-center md:justify-between md:gap-gutter-md lg:flex-col lg:items-stretch lg:gap-gutter-sm xl:flex-row xl:items-center xl:gap-gutter-md">
                 <div>
                   <h3 className="font-title text-title-md text-light-on-surface">
                     Sunday Services
@@ -69,7 +69,7 @@ export default function LeadershipSection() {
                     Main Sanctuary
                   </p>
                 </div>
-                <span className="font-mono text-mono-md text-light-primary font-semibold text-right whitespace-nowrap">
+                <span className="font-mono text-sm md:text-mono-md text-light-primary font-semibold text-left md:text-right lg:text-left xl:text-right whitespace-normal md:whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap">
                   {serviceSchedule.sundayServices.first}
                   <br/>
                   {serviceSchedule.sundayServices.second}
@@ -77,7 +77,7 @@ export default function LeadershipSection() {
               </div>
 
               {/* Ignite Service */}
-              <div className="py-4 flex items-center justify-between gap-gutter-md">
+              <div className="py-4 flex flex-col gap-gutter-sm md:flex-row md:items-center md:justify-between md:gap-gutter-md lg:flex-col lg:items-stretch lg:gap-gutter-sm xl:flex-row xl:items-center xl:gap-gutter-md">
                 <div>
                   <h3 className="font-title text-title-md text-light-on-surface">
                     Ignite Service
@@ -86,7 +86,7 @@ export default function LeadershipSection() {
                     Prayer Focused
                   </p>
                 </div>
-                <span className="font-mono text-mono-md text-light-primary font-semibold text-right whitespace-nowrap">
+                <span className="font-mono text-sm md:text-mono-md text-light-primary font-semibold text-left md:text-right lg:text-left xl:text-right whitespace-normal md:whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap">
                   {serviceSchedule.igniteService.day}
                   <br/>
                   {serviceSchedule.igniteService.time}
@@ -94,7 +94,7 @@ export default function LeadershipSection() {
               </div>
 
               {/* Micro Church Fellowships */}
-              <div className="pt-4 flex items-center justify-between gap-gutter-md">
+              <div className="pt-4 flex flex-col gap-gutter-sm md:flex-row md:items-center md:justify-between md:gap-gutter-md lg:flex-col lg:items-stretch lg:gap-gutter-sm xl:flex-row xl:items-center xl:gap-gutter-md">
                 <div>
                   <h3 className="font-title text-title-md text-light-on-surface">
                     Micro Church Fellowships
@@ -103,7 +103,7 @@ export default function LeadershipSection() {
                     By Zone
                   </p>
                 </div>
-                <span className="font-mono text-mono-md text-light-primary font-semibold text-right whitespace-nowrap">
+                <span className="font-mono text-sm md:text-mono-md text-light-primary font-semibold text-left md:text-right lg:text-left xl:text-right whitespace-normal md:whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap">
                   {serviceSchedule.microChurchFellowships.tuesday}
                   <br/>
                   {serviceSchedule.microChurchFellowships.saturday}
@@ -113,7 +113,7 @@ export default function LeadershipSection() {
               </div>
 
               {/* Anchored Service */}
-              <div className="pt-4 flex items-center justify-between gap-gutter-md">
+              <div className="pt-4 flex flex-col gap-gutter-sm md:flex-row md:items-center md:justify-between md:gap-gutter-md lg:flex-col lg:items-stretch lg:gap-gutter-sm xl:flex-row xl:items-center xl:gap-gutter-md">
                 <div>
                   <h3 className="font-title text-title-md text-light-on-surface">
                     Anchored Service
@@ -122,7 +122,7 @@ export default function LeadershipSection() {
                     Midweek Service
                   </p>
                 </div>
-                <span className="font-mono text-mono-md text-light-primary font-semibold text-right whitespace-nowrap">
+                <span className="font-mono text-sm md:text-mono-md text-light-primary font-semibold text-left md:text-right lg:text-left xl:text-right whitespace-normal md:whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap">
                   {serviceSchedule.anchoredService.day}
                   <br/>
                   {serviceSchedule.anchoredService.time}

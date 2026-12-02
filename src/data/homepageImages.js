@@ -47,9 +47,9 @@ export const homepageImages = {
   },
 
   // PAROKIA MINISTRY PHOTOGRAPH
-  parokiaMinistry: {
+  paroikiaMinistry: {
     url: 'https://via.placeholder.com/800x500/fff5e7/710b20?text=Parokia+Ministry',
-    alt: 'Parokia Ministry welcoming visitors',
+    alt: 'Paroikia Ministry welcoming visitors',
   },
 
   // DOMINION EDUCATIONAL CENTER PHOTOGRAPH
@@ -111,17 +111,23 @@ export const microChurchZones = [
  * MINISTRIES DATA
  */
 export const ministries = [
-  { name: 'Legacy Church', subtitle: 'Youth', icon: 'Users', slug: 'legacy-church', url: 'https://images.pixieset.com/859530621/588acbef8412f328ff99ba7a038ca46e-xxlarge.jpg' },
   { name: 'EAGLES', subtitle: "Men's Ministry", icon: 'Shield', slug: 'eagles', url: 'https://images.pixieset.com/859530621/1d4209752b305ed92b4f58ecc98805f1-xxlarge.jpg' },
   { name: 'Daughters of Faith', subtitle: "Women's Ministry", icon: 'Sprout', slug: 'daughters-of-faith', url: 'https://images.pixieset.com/859530621/67faf8c8b4211a84a1c81161283349b1-xxlarge.jpg' },
   { name: 'Sunday School', subtitle: 'Children', icon: 'Baby', slug: 'sunday-school', url: '/547A5371.jpg' },
   { name: 'Teens & Young Adults', subtitle: 'Ministry', icon: 'Users', slug: 'teens-young-adults', url: '/547A5365.jpg' },
   { name: 'Music Ministry', subtitle: 'Worship', icon: 'Music', slug: 'music-ministry', url: 'http://images.pixieset.com/182312721/c18eded1618210ed31434bee0f36785a-xlarge.jpg' },
-  { name: 'Micro Churches', subtitle: '', icon: 'Users', slug: 'micro-churches' },
   { name: 'Medical Team', subtitle: '', icon: 'Users', slug: 'medical-team' },
   { name: 'Dorcas', subtitle: '', icon: 'Users', slug: 'dorcas' },
-  { name: 'Parokia', subtitle: '', icon: 'Users', slug: 'parokia' },
+  { name: 'Paroikia', subtitle: '', icon: 'Users', slug: 'paroikia' },
   { name: 'Evangelism & Discipleship', subtitle: '', icon: 'Users', slug: 'evangelism-discipleship' },
+]
+
+/**
+ * FELLOWSHIPS DATA
+ */
+export const fellowships = [
+  { name: 'Legacy Church', subtitle: 'Youth', icon: 'Users', slug: 'legacy-church', url: 'https://images.pixieset.com/859530621/588acbef8412f328ff99ba7a038ca46e-xxlarge.jpg' },
+  { name: 'Micro Churches', subtitle: '', icon: 'Users', slug: 'micro-churches' },
 ]
 
 /**
