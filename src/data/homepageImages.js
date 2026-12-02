@@ -113,6 +113,11 @@ export const ministries = [
   { name: 'Sunday School', subtitle: 'Children', icon: 'Baby', slug: 'sunday-school', url: '/547A5371.jpg' },
   { name: 'Teens & Young Adults', subtitle: 'Ministry', icon: 'Users', slug: 'teens-young-adults', url: '/547A5365.jpg' },
   { name: 'Music Ministry', subtitle: 'Worship', icon: 'Music', slug: 'music-ministry', url: 'http://images.pixieset.com/182312721/c18eded1618210ed31434bee0f36785a-xlarge.jpg' },
+  { name: 'Micro Churches', subtitle: '', icon: 'Users', slug: 'micro-churches' },
+  { name: 'Medical Team', subtitle: '', icon: 'Users', slug: 'medical-team' },
+  { name: 'Dorcas', subtitle: '', icon: 'Users', slug: 'dorcas' },
+  { name: 'Parokia', subtitle: '', icon: 'Users', slug: 'parokia' },
+  { name: 'Evangelism & Discipleship', subtitle: '', icon: 'Users', slug: 'evangelism-discipleship' },
 ]
 
 /**

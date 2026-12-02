@@ -15,7 +15,7 @@ export default function MinistryCard({ ministry }) {
 
   return (
     <Link
-      to={`/ministries/${ministry.slug}`}
+      to={`/ministries#${ministry.slug}`}
       className="group bg-primary rounded-xl overflow-hidden flex flex-col h-[50vh] sm:h-[45vh] md:h-[50vh] lg:h-[55vh] transition-all duration-200 hover:-translate-y-px hover:shadow-lg"
     >
       {ministry.url && (

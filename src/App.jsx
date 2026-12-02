@@ -3,6 +3,7 @@ import Home from './pages/Home'
 import MissionVision from './pages/MissionVision'
 import OurJourney from './pages/OurJourney'
 import PastoralTeam from './pages/PastoralTeam'
+import Ministries from './pages/Ministries'
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/our-journey" element={<OurJourney />} />
         <Route path="/pastoral-team" element={<PastoralTeam />} />
         <Route path="/mission-vision" element={<MissionVision />} />
+        <Route path="/ministries" element={<Ministries />} />
       </Routes>
     </div>
   )

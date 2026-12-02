@@ -1,6 +1,7 @@
-import React from 'react'
 import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { ministries } from '../../data/homepageImages'
+import MinistryPhoto from '../MinistryPhoto'
 
 export default function MinistriesSection() {
   return (
@@ -22,8 +23,7 @@ export default function MinistriesSection() {
               One Family, Eleven Ministries
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              All eleven ministries at DC Utawala work together as one cohesive system to nurture faith, 
-              fellowship, compassion, and outreach across every generation.
+              Browse the ministries and connect with the church to learn more.
             </p>
           </div>
           <a href="#involved" className="inline-flex items-center gap-gutter-xs text-light-primary hover:text-light-secondary transition-colors duration-state-change shrink-0 w-fit lg:w-auto">
@@ -36,17 +36,13 @@ export default function MinistriesSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
           {ministries.map((ministry) => (
             <article 
+              id={ministry.slug}
               key={ministry.slug}
               className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col h-full hover:shadow-lg transition-shadow duration-state-change"
             >
               {/* Image */}
               <div className="aspect-video bg-light-surface-container border-b border-light-outline-variant overflow-hidden">
-                <img
-                  src={ministry.url}
-                  alt={`${ministry.name} ministry`}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
+                <MinistryPhoto ministry={ministry} className="h-full w-full object-cover" />
               </div>
 
               {/* Content */}
@@ -55,17 +51,20 @@ export default function MinistriesSection() {
                   <h3 className="font-title text-title-md text-light-primary">
                     {ministry.name}
                   </h3>
-                  <p className="font-body text-body-sm text-light-on-surface-variant">
-                    {ministry.subtitle}
-                  </p>
+                  {ministry.subtitle && (
+                    <p className="font-body text-body-sm text-light-on-surface-variant">
+                      {ministry.subtitle}
+                    </p>
+                  )}
                 </div>
-                <a 
-                  href={`/ministries/${ministry.slug}`}
+                <Link
+                  to={`/ministries#${ministry.slug}`}
+                  aria-label={`Learn more about ${ministry.name}`}
                   className="inline-flex items-center gap-1 text-light-secondary hover:text-light-primary transition-colors w-fit"
                 >
                   <span className="font-label text-label-md">Learn More</span>
                   <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                </Link>
               </div>
             </article>
           ))}

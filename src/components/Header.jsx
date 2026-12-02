@@ -9,7 +9,6 @@ const aboutLinks = [
 ]
 
 const navItems = [
-  { href: '/#ministries', label: 'Ministries' },
   { href: '/#dominion', label: 'School' },
   { href: '/#sermons', label: 'Sermons & Live' },
   { href: '/#events', label: 'Events' },
@@ -52,12 +51,12 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-light-surface-container-lowest/95 border-b border-light-outline-variant">
-      <div className="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <div className="max-w-7xl mx-auto px-5 md:px-page-margin h-16 lg:h-20 flex items-center justify-between gap-gutter-lg">
         <Link to="/" onClick={closeMenus} className="flex items-center gap-gutter-md shrink-0">
           <img
             src="/logo.png"
             alt="Deliverance Church International – Utawala Official Logo"
-            className="w-12 h-12 rounded-full object-contain shrink-0"
+            className="w-10 h-10 rounded-full object-contain shrink-0 lg:w-12 lg:h-12"
           />
           <span className="flex min-w-0 flex-col">
             <span className="font-title text-[12px] leading-tight text-light-primary sm:text-title-sm">
@@ -109,6 +108,13 @@ export default function Header() {
               </ul>
             )}
           </div>
+          <Link
+            to="/ministries"
+            aria-current={pathname === '/ministries' ? 'page' : undefined}
+            className={`font-label text-label-lg whitespace-nowrap ${pathname === '/ministries' ? 'text-light-primary border-b-2 border-brand-gold pb-1' : 'text-light-on-surface-variant hover:text-light-primary'}`}
+          >
+            Ministries
+          </Link>
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -144,7 +150,7 @@ export default function Header() {
       {isMobileOpen && (
         <nav
           id="mobile-navigation"
-          className="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin py-4"
+          className="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-5 md:px-page-margin py-4"
           aria-label="Mobile navigation"
         >
           <ul className="space-y-2">
@@ -183,6 +189,16 @@ export default function Header() {
                   ))}
                 </ul>
               )}
+            </li>
+            <li>
+              <Link
+                to="/ministries"
+                onClick={closeMenus}
+                aria-current={pathname === '/ministries' ? 'page' : undefined}
+                className="block py-2 text-light-on-surface font-label text-label-lg hover:text-light-primary"
+              >
+                Ministries
+              </Link>
             </li>
             {navItems.map((item) => (
               <li key={item.href}>
