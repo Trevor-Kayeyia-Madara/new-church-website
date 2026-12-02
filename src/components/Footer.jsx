@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="bg-brand-maroon text-white py-12">
       <div className="w-full px-6 md:px-12">
-        <div className="grid grid-cols-1 grid-cols-2 grid-cols-4 gap-8 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Church Identity */}
           <div>
             <Link to="/" className="flex items-center gap-2.5 mb-4">
@@ -24,7 +24,9 @@ export default function Footer() {
             <h3 className="text-base font-bold mb-4">Quick Links</h3>
             <nav className="flex flex-col gap-2">
               <Link to="/" className="text-sm text-white/90 hover:text-accent transition-colors">Home</Link>
-              <Link to="/about" className="text-sm text-white/90 hover:text-accent transition-colors">About Us</Link>
+              <Link to="/our-journey" className="text-sm text-white/90 hover:text-accent transition-colors">Our Journey</Link>
+              <Link to="/pastoral-team" className="text-sm text-white/90 hover:text-accent transition-colors">Pastoral Team</Link>
+              <Link to="/mission-vision" className="text-sm text-white/90 hover:text-accent transition-colors">Mission &amp; Vision</Link>
               <Link to="/ministries" className="text-sm text-white/90 hover:text-accent transition-colors">Ministries</Link>
               <Link to="/micro-churches" className="text-sm text-white/90 hover:text-accent transition-colors">Micro Churches</Link>
             </nav>

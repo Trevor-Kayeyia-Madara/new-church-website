@@ -1,0 +1,94 @@
+import { ArrowRight, UserRound } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import AboutHero from '../components/AboutHero'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
+import { homepageImages } from '../data/homepageImages'
+
+const pastors = [
+  'Pst. William Ouna',
+  'Pst. David and Electina Miyera',
+  'Pst. Denis and Nelly Kirogo',
+  'Pst. James and Olive Theuri',
+  'Pst. Gershon and Phoebe Mwau',
+  'Pst. Charles and Mary',
+  'Pst. Josiah and Lucy Kamau',
+  'Pst. Beatrice and Amos Mwasamwanja',
+  'Pst. Daniel and Monica Gitei',
+  'Pst. Steve and Patricia Nganya',
+]
+
+export default function PastoralTeam() {
+  return (
+    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
+      <Header />
+      <main className="flex-1">
+        <AboutHero
+          title="Pastoral Team"
+          emphasis="Pastoral"
+          ending="Team"
+          description="Meet the pastors serving Deliverance Church International – Utawala."
+          photoLabel="Pastoral Team Group Photograph"
+        />
+
+        <section className="border-b border-light-outline-variant bg-light-surface py-10 md:py-20">
+          <div className="mx-auto max-w-7xl px-5 md:px-page-margin">
+            <h2 className="font-headline text-[26px] leading-[32px] font-bold text-light-primary md:text-[36px] md:leading-[42px]">Senior Pastors</h2>
+            <article className="mt-6 grid overflow-hidden rounded-3xl border border-light-outline-variant bg-light-surface-container-lowest md:grid-cols-3">
+              <div className="aspect-[4/3] overflow-hidden bg-light-surface-container md:aspect-auto md:min-h-80">
+                <img
+                  src={homepageImages.seniorPastors.url}
+                  alt={homepageImages.seniorPastors.alt}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col justify-center gap-4 p-6 md:col-span-2 md:p-10">
+                <h3 className="font-headline text-headline-md text-light-primary">Rev. Emmanuel &amp; Lucy Kokonyo</h3>
+                <div className="h-0.5 w-14 bg-brand-gold" aria-hidden="true" />
+                <p className="max-w-prose font-body text-body-lg text-light-on-surface-variant">
+                  Leading DC Utawala with vision, compassion, and unwavering commitment to God&apos;s Word and our community&apos;s transformation.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className="border-b border-light-outline-variant bg-light-surface-container-low py-10 md:py-20">
+          <div className="mx-auto max-w-7xl px-5 md:px-page-margin">
+            <h2 className="font-headline text-[26px] leading-[32px] font-bold text-light-primary md:text-[36px] md:leading-[42px]">Pastoral Team</h2>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+              {pastors.map((pastor) => (
+                <li key={pastor} className="flex items-center gap-4 overflow-hidden rounded-3xl border border-light-outline-variant bg-light-surface-container-lowest p-4 lg:flex-col lg:items-stretch lg:gap-0 lg:p-0">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-light-surface-container text-light-primary lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-none lg:border-b lg:border-light-outline-variant">
+                    <UserRound size={28} aria-hidden="true" />
+                  </div>
+                  <h3 className="font-title text-title-md text-light-primary lg:p-5">{pastor}</h3>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="bg-light-surface px-5 py-10 md:px-page-margin md:py-16">
+          <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-3xl bg-light-primary-container p-6 text-light-on-primary md:flex-row md:items-center md:justify-between md:p-10">
+            <div className="max-w-xl">
+              <h2 className="font-headline text-headline-md">Connect With Our Pastoral Team</h2>
+              <p className="mt-2 font-body text-body-md text-light-on-primary-container">
+                Our pastoral team is available to discuss how you can best serve and grow in your faith journey with us.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href="mailto:contact@dciutawala.org" className="inline-flex items-center gap-2 rounded-full bg-light-secondary-container px-6 py-3 font-label text-label-lg text-light-on-secondary-container hover:bg-brand-gold">
+                Contact Us <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <Link to="/mission-vision" className="inline-flex items-center rounded-full border border-brand-gold-bright px-6 py-3 font-label text-label-lg text-light-on-primary hover:bg-brand-maroon">
+                Mission &amp; Vision
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  )
+}
