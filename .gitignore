@@ -1,12 +1,13 @@
 # Logs
 logs
 *.log
-npm-debug.log*
+npm-debug.lsg*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 stitch_dci_utawala_church_homepage/
+.impeccable/
 
 # Local environment and documentation
 .env*
