@@ -30,10 +30,10 @@ export default function LeadershipSection() {
                 </h2>
                 <div className="w-10 h-0.5 bg-brand-gold" aria-hidden="true"></div>
                 <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Leading DC Utawala with vision, compassion, and unwavering commitment to God's Word and our community's transformation.
+                  Leading Deliverance Church Int'l Utawala with vision, compassion, and unwavering commitment to God's Word and our community's transformation.
                 </p>
               </div>
-              <a href="#involved" className="inline-flex items-center gap-gutter-xs text-light-primary hover:text-light-secondary transition-colors duration-state-change w-fit">
+              <a href="/pastoral-team" className="inline-flex items-center gap-gutter-xs text-light-primary hover:text-light-secondary transition-colors duration-state-change w-fit">
                 <span className="font-label text-label-lg">Meet Our Leadership</span>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
