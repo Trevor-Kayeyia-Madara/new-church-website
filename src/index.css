@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..800;1,5..1200,400..700&family=Poppins:wght@300;400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors - Stitch Design System */
+  --color-brand-maroon: #6B0F1A;
+  --color-brand-maroon-deep: #49000A;
+  --color-brand-gold: #D4941A;
+  --color-brand-gold-bright: #FCB73F;
+  --color-brand-ivory: #FAF6F0;
+
+  /* Light Colors */
+  --color-light-primary: #6B0F1A;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #49000A;
+  --color-light-on-primary-container: #FFDAD9;
+  --color-light-secondary: #805600;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FCB73F;
+  --color-light-on-secondary-container: #281800;
+  --color-light-tertiary: #4E3A2F;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #F7EBDD;
+  --color-light-on-tertiary-container: #3B281E;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFF8F6;
+  --color-light-on-background: #211A19;
+  --color-light-surface: #FFF8F6;
+  --color-light-surface-dim: #E5D7D4;
+  --color-light-surface-bright: #FFF8F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF0EE;
+  --color-light-surface-container: #FAEBE8;
+  --color-light-surface-container-high: #F4E5E2;
+  --color-light-surface-container-highest: #EEDFDD;
+  --color-light-on-surface: #211A19;
+  --color-light-surface-variant: #FADBDA;
+  --color-light-on-surface-variant: #564241;
+  --color-light-outline: #8A7171;
+  --color-light-outline-variant: #DDC0BF;
+  --color-light-inverse-surface: #372E2D;
+  --color-light-inverse-on-surface: #FDEDEB;
+  --color-light-inverse-primary: #FFB3B2;
+
+  /* Spacing - Gutter System */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-section-lg: 80px;
+  --spacing-page-margin: 48px;
+
+  /* Typography Fonts */
+  --font-family-display: "Playfair", sans-serif;
+  --font-family-headline: "Playfair", sans-serif;
+  --font-family-title: "Poppins", sans-serif;
+  --font-family-body: "Poppins", sans-serif;
+  --font-family-label: "Poppins", sans-serif;
+  --font-family-mono: "Red Hat Mono", monospace;
+
+  /* Transitions */
+  --duration-state-change: 150ms;
+  --duration-surface-enter: 250ms;
+  --timing-state-change: ease-out;
+  --timing-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Brand Color Utilities */
+@layer utilities {
+  .bg-brand-maroon { background-color: var(--color-brand-maroon); }
+  .bg-brand-maroon-deep { background-color: var(--color-brand-maroon-deep); }
+  .bg-brand-gold { background-color: var(--color-brand-gold); }
+  .bg-brand-gold-bright { background-color: var(--color-brand-gold-bright); }
+  .bg-brand-ivory { background-color: var(--color-brand-ivory); }
+
+  .text-brand-maroon { color: var(--color-brand-maroon); }
+  .text-brand-gold { color: var(--color-brand-gold); }
+  .text-brand-gold-bright { color: var(--color-brand-gold-bright); }
+
+  .border-brand-maroon { border-color: var(--color-brand-maroon); }
+  .border-brand-gold { border-color: var(--color-brand-gold); }
+  .border-brand-gold-bright { border-color: var(--color-brand-gold-bright); }
+
+  /* Light Color Utilities */
+  .bg-light-primary { background-color: var(--color-light-primary); }
+  .bg-light-on-primary { background-color: var(--color-light-on-primary); }
+  .bg-light-primary-container { background-color: var(--color-light-primary-container); }
+  .bg-light-on-primary-container { background-color: var(--color-light-on-primary-container); }
+  .bg-light-secondary { background-color: var(--color-light-secondary); }
+  .bg-light-on-secondary { background-color: var(--color-light-on-secondary); }
+  .bg-light-secondary-container { background-color: var(--color-light-secondary-container); }
+  .bg-light-on-secondary-container { background-color: var(--color-light-on-secondary-container); }
+  .bg-light-surface { background-color: var(--color-light-surface); }
+  .bg-light-surface-dim { background-color: var(--color-light-surface-dim); }
+  .bg-light-surface-container-lowest { background-color: var(--color-light-surface-container-lowest); }
+  .bg-light-surface-container-low { background-color: var(--color-light-surface-container-low); }
+  .bg-light-surface-container { background-color: var(--color-light-surface-container); }
+  .bg-light-surface-container-high { background-color: var(--color-light-surface-container-high); }
+
+  .text-light-primary { color: var(--color-light-primary); }
+  .text-light-on-primary { color: var(--color-light-on-primary); }
+  .text-light-on-primary-container { color: var(--color-light-on-primary-container); }
+  .text-light-secondary { color: var(--color-light-secondary); }
+  .text-light-on-secondary { color: var(--color-light-on-secondary); }
+  .text-light-on-secondary-container { color: var(--color-light-on-secondary-container); }
+  .text-light-on-surface { color: var(--color-light-on-surface); }
+  .text-light-on-surface-variant { color: var(--color-light-on-surface-variant); }
+  .text-light-on-background { color: var(--color-light-on-background); }
+
+  .border-light-outline { border-color: var(--color-light-outline); }
+  .border-light-outline-variant { border-color: var(--color-light-outline-variant); }
+  .border-light-primary { border-color: var(--color-light-primary); }
+  .border-light-secondary { border-color: var(--color-light-secondary); }
+  .border-light-gold { border-color: var(--color-brand-gold); }
+
+  /* Spacing Utilities */
+  .px-page-margin { padding-left: var(--spacing-page-margin); padding-right: var(--spacing-page-margin); }
+  .py-section { padding-top: var(--spacing-section); padding-bottom: var(--spacing-section); }
+  .py-section-lg { padding-top: var(--spacing-section-lg); padding-bottom: var(--spacing-section-lg); }
+  .gap-gutter-xs { gap: var(--spacing-gutter-xs); }
+  .gap-gutter-sm { gap: var(--spacing-gutter-sm); }
+  .gap-gutter-md { gap: var(--spacing-gutter-md); }
+  .gap-gutter-lg { gap: var(--spacing-gutter-lg); }
+  .gap-gutter-xl { gap: var(--spacing-gutter-xl); }
+
+  /* Typography Utilities */
+  .font-display { font-family: var(--font-family-display); }
+  .font-headline { font-family: var(--font-family-headline); }
+  .font-title { font-family: var(--font-family-title); }
+  .font-body { font-family: var(--font-family-body); }
+  .font-label { font-family: var(--font-family-label); }
+  .font-mono { font-family: var(--font-family-mono); }
+
+  /* Typography Sizes */
+  .text-display-lg { font-size: 60px; line-height: 66px; letter-spacing: -1px; font-weight: 700; }
+  .text-display-lg-mobile { font-size: 32px; line-height: 38px; letter-spacing: -0.5px; font-weight: 700; }
+  .text-display-md { font-size: 44px; line-height: 50px; letter-spacing: -0.5px; font-weight: 700; }
+  .text-display-md-mobile { font-size: 28px; line-height: 34px; letter-spacing: -0.25px; font-weight: 700; }
+  .text-headline-lg { font-size: 36px; line-height: 42px; letter-spacing: -0.25px; font-weight: 700; }
+  .text-headline-lg-mobile { font-size: 26px; line-height: 32px; letter-spacing: 0px; font-weight: 700; }
+  .text-headline-md { font-size: 28px; line-height: 34px; letter-spacing: 0px; font-weight: 600; }
+  .text-headline-sm { font-size: 20px; line-height: 28px; letter-spacing: 0px; font-weight: 600; }
+  .text-title-lg { font-size: 18px; line-height: 26px; letter-spacing: 0px; font-weight: 600; }
+  .text-title-md { font-size: 16px; line-height: 24px; letter-spacing: 0px; font-weight: 600; }
+  .text-title-sm { font-size: 14px; line-height: 20px; letter-spacing: 0.25px; font-weight: 600; }
+  .text-body-lg { font-size: 16px; line-height: 26px; letter-spacing: 0px; font-weight: 400; }
+  .text-body-md { font-size: 14px; line-height: 22px; letter-spacing: 0px; font-weight: 400; }
+  .text-body-sm { font-size: 12px; line-height: 18px; letter-spacing: 0.2px; font-weight: 400; }
+  .text-label-lg { font-size: 14px; line-height: 20px; letter-spacing: 0.3px; font-weight: 600; }
+  .text-label-md { font-size: 12px; line-height: 16px; letter-spacing: 0.5px; font-weight: 600; }
+  .text-label-sm { font-size: 11px; line-height: 14px; letter-spacing: 0.8px; font-weight: 600; }
+
+  /* Transitions */
+  .duration-state-change { animation-duration: var(--duration-state-change); }
+  .transition-state-change { transition-duration: var(--duration-state-change); }
+  .ease-state-change { transition-timing-function: var(--timing-state-change); }
+}
+
+
