@@ -83,7 +83,7 @@ export default function LeadershipSection() {
                     Ignite Service
                   </h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Youth Focused
+                    Prayer Focused
                   </p>
                 </div>
                 <span className="font-mono text-mono-md text-light-primary font-semibold text-right whitespace-nowrap">
@@ -104,9 +104,28 @@ export default function LeadershipSection() {
                   </p>
                 </div>
                 <span className="font-mono text-mono-md text-light-primary font-semibold text-right whitespace-nowrap">
-                  Tue 6:30 PM
+                  {serviceSchedule.microChurchFellowships.tuesday}
                   <br/>
-                  Sat 3:00 PM
+                  {serviceSchedule.microChurchFellowships.saturday}
+                  <br/>
+                  {serviceSchedule.microChurchFellowships.sunday} 
+                </span>
+              </div>
+
+              {/* Anchored Service */}
+              <div className="pt-4 flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 className="font-title text-title-md text-light-on-surface">
+                    Anchored Service
+                  </h3>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">
+                    Midweek Service
+                  </p>
+                </div>
+                <span className="font-mono text-mono-md text-light-primary font-semibold text-right whitespace-nowrap">
+                  {serviceSchedule.anchoredService.day}
+                  <br/>
+                  {serviceSchedule.anchoredService.time}
                 </span>
               </div>
             </div>

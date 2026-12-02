@@ -87,7 +87,11 @@ export const serviceSchedule = {
   microChurchFellowships: {
     tuesday: '6:30 PM',
     saturday: '3:00 PM',
-    sunday: 'After Services',
+    sunday: 'After Sunday Services, both first and second',
+  },
+  anchoredService:{
+    day: 'Wednesday',
+    time: '6:30 PM'
   },
 }
 
