@@ -18,11 +18,11 @@ export default function MinistriesSection() {
               Ministries &amp; Fellowships
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Browse {ministries.length} ministries and {fellowships.length} fellowships, then connect with the church to learn more.
+              Get to know the ministries and fellowships where we worship, serve, and grow together.
             </p>
           </div>
           <a href="#involved" className="inline-flex items-center gap-gutter-xs text-light-primary hover:text-light-secondary transition-colors duration-state-change shrink-0 w-fit lg:w-auto">
-            <span className="font-label text-label-lg">Connect With a Ministry or Fellowship</span>
+            <span className="font-label text-label-lg">Get Involved</span>
             <ArrowRight size={18} aria-hidden="true" />
           </a>
         </div>

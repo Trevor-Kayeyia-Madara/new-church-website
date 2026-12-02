@@ -75,7 +75,7 @@ function Ministries() {
                 Ministries <span className="italic text-brand-gold-bright">&amp; Fellowships</span>
               </h1>
               <p className="max-w-prose font-body text-[14px] leading-[22px] text-light-on-primary-container md:text-[16px] md:leading-[26px]">
-                Browse the ministries and fellowships, then connect with the church to learn more.
+                Meet the groups where we gather, serve, and grow in faith together.
               </p>
             </div>
             <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 border-b border-brand-gold/40 bg-brand-maroon p-6 text-center md:mx-6 md:aspect-video md:rounded-xl md:border md:border-brand-gold/50 lg:mx-8 lg:mb-8 xl:mx-0 xl:mb-0">

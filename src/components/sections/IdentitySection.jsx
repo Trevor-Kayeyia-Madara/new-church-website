@@ -6,17 +6,17 @@ export default function IdentitySection() {
     {
       icon: BookOpen,
       title: 'Worship',
-      description: 'Encountering God together in spirit, truth, and the Word.'
+      description: 'Worshipping God and listening to His Word together.'
     },
     {
       icon: Users,
       title: 'Fellowship',
-      description: 'Growing together in genuine community and care.'
+      description: 'Sharing life and caring for one another.'
     },
     {
       icon: Sprout,
       title: 'Discipleship',
-      description: 'Equipping believers to serve God and transform society.'
+      description: 'Learning to follow Jesus and serve others.'
     }
   ]
 
@@ -27,16 +27,15 @@ export default function IdentitySection() {
           {/* Left Content */}
           <div className="lg:col-span-5 flex flex-col gap-gutter-md">
             <span className="font-label text-label-md uppercase text-light-secondary tracking-widest">
-              Church Identity
+              Who We Are
             </span>
             <h2 className="font-headline text-headline-lg text-light-primary text-balance">
-              Rooted in Christ, Welcoming Every Generation.
+              A Church Family for Every Generation.
             </h2>
             <div className="w-16 h-0.5 bg-brand-gold" aria-hidden="true"></div>
             <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-              Deliverance Church International – Utawala is a vibrant, Christ-centered community 
-              committed to knowing God, raising disciples, and serving our community with love, 
-              excellence, and transforming power.
+              At Deliverance Church International – Utawala, we come together to know God,
+              grow in faith, and serve our neighbours.
             </p>
           </div>
 

@@ -30,7 +30,7 @@ export default function LeadershipSection() {
                 </h2>
                 <div className="w-10 h-0.5 bg-brand-gold" aria-hidden="true"></div>
                 <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Leading Deliverance Church Int'l Utawala with vision, compassion, and unwavering commitment to God's Word and our community's transformation.
+                  Rev. Emmanuel and Lucy Kokonyo serve as the senior pastors of Deliverance Church International – Utawala.
                 </p>
               </div>
               <a href="/pastoral-team" className="inline-flex items-center gap-gutter-xs text-light-primary hover:text-light-secondary transition-colors duration-state-change w-fit">

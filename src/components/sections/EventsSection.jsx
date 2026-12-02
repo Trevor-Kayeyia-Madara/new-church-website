@@ -1,91 +1,89 @@
-import React from 'react'
-import { Calendar, ArrowRight } from 'lucide-react'
+import { Anchor, ArrowRight, CalendarDays, Flame, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { serviceSchedule } from '../../data/homepageImages'
 
-export default function EventsSection() {
-  const upcomingEvents = [
+const weeklyGatherings = [
     {
-      date: 'Dec 15',
-      title: 'Sunday Service',
-      description: 'Join us for worship and fellowship',
-      time: '9:30 AM'
+      title: 'Sunday Services',
+      cadence: 'Every Sunday',
+      icon: CalendarDays,
+      details: [
+        `First service · ${serviceSchedule.sundayServices.first}`,
+        `Second service · ${serviceSchedule.sundayServices.second}`,
+      ],
     },
     {
-      date: 'Dec 20',
-      title: 'Micro Church Fellowship',
-      description: 'Community gathering and prayer',
-      time: '6:30 PM'
+      title: 'Ignite Service',
+      cadence: serviceSchedule.igniteService.day,
+      icon: Flame,
+      details: [serviceSchedule.igniteService.time],
     },
     {
-      date: 'Dec 25',
-      title: 'Christmas Celebration',
-      description: 'Special service celebrating Christ\'s birth',
-      time: 'TBA'
+      title: 'Anchored Service',
+      cadence: serviceSchedule.anchoredService.day,
+      icon: Anchor,
+      details: [serviceSchedule.anchoredService.time],
+    },
+    {
+      title: 'Micro Church Fellowships',
+      cadence: 'Weekly',
+      icon: Users,
+      details: [
+        `Tuesday · ${serviceSchedule.microChurchFellowships.tuesday}`,
+        `Saturday · ${serviceSchedule.microChurchFellowships.saturday}`,
+        `Sunday · ${serviceSchedule.microChurchFellowships.sunday}`,
+      ],
     }
-  ]
+]
+
+export default function EventsSection({ showAllLink = true }) {
 
   return (
-    <section id="events" className="bg-light-surface py-section-lg border-b border-light-outline-variant">
-      <div className="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
-
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-gutter-lg">
-          <div className="flex flex-col gap-gutter-sm max-w-2xl">
-            <span className="font-label text-label-md uppercase text-light-secondary tracking-widest">
-              Coming Up
-            </span>
-            <h2 className="font-headline text-headline-lg text-light-primary">
-              Upcoming Events
-            </h2>
-            <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Mark your calendar for these important gatherings and special services.
-            </p>
+    <section id="events" className="border-b border-light-outline-variant bg-light-surface py-10 md:py-14 xl:py-section-lg">
+      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-lg px-5 md:px-6 lg:px-8 xl:gap-gutter-xl xl:px-page-margin">
+        <div className="flex flex-col gap-gutter-sm">
+          <span className="font-label text-label-md uppercase tracking-widest text-light-secondary">
+            Gather Together
+          </span>
+          <div className="flex flex-col gap-gutter-md lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="font-headline text-headline-lg-mobile text-light-primary md:text-headline-lg">
+                Weekly Services &amp; Fellowships
+              </h2>
+              <p className="mt-2 font-body text-body-md text-light-on-surface-variant">
+                Regular gathering times for worship, prayer, and fellowship.
+              </p>
+            </div>
+            {showAllLink && (
+              <Link
+                to="/events"
+                className="inline-flex min-h-11 w-fit items-center gap-gutter-xs font-label text-label-lg text-light-primary transition-colors hover:text-light-secondary"
+              >
+                Event details
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            )}
           </div>
-          <a href="#involved" className="inline-flex items-center gap-gutter-xs text-light-primary hover:text-light-secondary transition-colors duration-state-change shrink-0 w-fit lg:w-auto">
-            <span className="font-label text-label-lg">View Full Calendar</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </a>
         </div>
 
-        {/* Events Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-          {upcomingEvents.map((event, idx) => (
-            <article 
-              key={idx}
-              className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-gutter-md hover:shadow-lg transition-shadow duration-state-change"
+        <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-2 xl:grid-cols-4">
+          {weeklyGatherings.map(({ title, cadence, icon: Icon, details }) => (
+            <article
+              key={title}
+              className="flex h-full flex-col gap-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-5 md:p-6"
             >
-              {/* Date Badge */}
-              <div className="flex items-center gap-gutter-sm">
-                <div className="w-14 h-14 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex flex-col items-center justify-center">
-                  <Calendar size={20} aria-hidden="true" />
-                </div>
+              <div className="flex items-center gap-gutter-md">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-light-secondary-container text-light-on-secondary-container">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
                 <div>
-                  <span className="font-label text-label-sm uppercase text-light-secondary tracking-widest">
-                    {event.date}
-                  </span>
-                  <span className="font-title text-title-sm text-light-primary block">
-                    {event.time}
-                  </span>
+                  <p className="font-label text-label-sm uppercase tracking-wide text-light-secondary">{cadence}</p>
+                  <h3 className="font-title text-title-md text-light-primary">{title}</h3>
                 </div>
               </div>
-
-              {/* Event Details */}
-              <div className="flex flex-col gap-gutter-xs flex-1">
-                <h3 className="font-title text-title-md text-light-primary">
-                  {event.title}
-                </h3>
-                <p className="font-body text-body-sm text-light-on-surface-variant">
-                  {event.description}
-                </p>
-              </div>
-
-              {/* CTA */}
-              <a 
-                href="#involved"
-                className="inline-flex items-center gap-1 text-light-secondary hover:text-light-primary transition-colors w-fit"
-              >
-                <span className="font-label text-label-md">Learn More</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </a>
+              <ul className="space-y-2 border-t border-light-outline-variant pt-3 font-body text-body-sm text-light-on-surface-variant">
+                {details.map((detail) => <li key={detail}>{detail}</li>)}
+              </ul>
             </article>
           ))}
         </div>

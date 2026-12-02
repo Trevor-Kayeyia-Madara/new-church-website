@@ -28,6 +28,7 @@ export default function Footer() {
               <Link to="/pastoral-team" className="text-sm text-white/90 hover:text-accent transition-colors">Pastoral Team</Link>
               <Link to="/mission-vision" className="text-sm text-white/90 hover:text-accent transition-colors">Mission &amp; Vision</Link>
               <Link to="/ministries" className="text-sm text-white/90 hover:text-accent transition-colors">Ministries</Link>
+              <Link to="/departments" className="text-sm text-white/90 hover:text-accent transition-colors">Departments</Link>
               <Link to="/micro-churches" className="text-sm text-white/90 hover:text-accent transition-colors">Micro Churches</Link>
             </nav>
           </div>

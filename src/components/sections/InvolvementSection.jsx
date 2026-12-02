@@ -1,28 +1,20 @@
 import React from 'react'
-import { Heart, Handshake, Zap } from 'lucide-react'
-
 export default function InvolvementSection() {
   const involvementAreas = [
     {
-      icon: Heart,
       title: 'Prayer Ministry',
-      description: 'Join our prayer teams interceding for the church, nation, and world. Weekly prayer nights and special prayer missions.',
+      description: 'Pray with us for the church, our nation, and the world.',
       cta: 'Join Prayer Team',
-      highlight: 'brand-gold'
     },
     {
-      icon: Zap,
       title: 'Giving & Support',
-      description: 'Support the vision of DCI Utawala through generous giving. Online giving, mobile giving, and special offerings available.',
+      description: 'Support the work of the church through giving.',
       cta: 'Give Now',
-      highlight: 'brand-maroon'
     },
     {
-      icon: Handshake,
       title: 'Volunteer & Serve',
-      description: 'Find your calling in one of our many service departments. Help us create an atmosphere of excellence and hospitality.',
+      description: 'Serve with a team and help care for our church family and visitors.',
       cta: 'Explore Opportunities',
-      highlight: 'light-secondary'
     }
   ]
 
@@ -39,27 +31,18 @@ export default function InvolvementSection() {
             Get Involved at DCI Utawala
           </h2>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Everyone has a role to play in God's kingdom. Discover how you can contribute your gifts and 
-            talents to advance the mission of our church.
+            There are many ways to take part in church life. Join us in prayer, give, or serve
+            alongside one of our teams.
           </p>
         </div>
 
         {/* Involvement Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-          {involvementAreas.map((area, idx) => {
-            const Icon = area.icon
-            return (
+          {involvementAreas.map((area) => (
               <div 
-                key={idx}
-                className="rounded-xl bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col h-full hover:shadow-lg transition-shadow duration-state-change group"
+                key={area.title}
+                className="rounded-xl bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col h-full hover:shadow-lg transition-shadow duration-state-change"
               >
-                {/* Icon Header */}
-                <div className="h-32 bg-gradient-to-br from-light-secondary-container to-light-surface-container flex items-center justify-center group-hover:from-light-secondary-container/90 group-hover:to-light-surface-container/90 transition-all duration-state-change">
-                  <div className="w-16 h-16 rounded-full bg-light-surface flex items-center justify-center shadow-sm">
-                    <Icon size={32} className="text-light-primary" aria-hidden="true" />
-                  </div>
-                </div>
-
                 {/* Content */}
                 <div className="p-6 flex flex-col justify-between gap-gutter-md flex-1">
                   <div className="flex flex-col gap-gutter-sm">
@@ -80,8 +63,7 @@ export default function InvolvementSection() {
                   </a>
                 </div>
               </div>
-            )
-          })}
+          ))}
         </div>
 
         {/* Contact Section */}
@@ -91,8 +73,7 @@ export default function InvolvementSection() {
               Have Questions?
             </h3>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xl">
-              Our pastoral team is available to discuss how you can best serve and grow in your faith 
-              journey with us.
+              Get in touch with our pastoral team to learn more about church life and ways to serve.
             </p>
           </div>
           <a 

@@ -15,21 +15,21 @@ export const homepageImages = {
       alt: 'Church worship service',
       eyebrow: 'WELCOME TO Deliverance Church Int\'l Utawala',
       heading: 'The Church Of Choice',
-      description: 'Join a vibrant church family for worship, fellowship, discipleship and transforming service to God and our community.',
+      description: 'Join our church family for worship, fellowship, discipleship, and service.',
     },
     slide2: {
       url: 'https://images.pixieset.com/395227521/94376fd083c1dc4cb7112fe8456ce61b-xxlarge.jpg',
       alt: 'Church community fellowship',
       eyebrow: 'COMMUNITY',
       heading: 'Growing Together in Faith',
-      description: 'Experience authentic community and spiritual growth in every season of life.',
+      description: 'Share life and grow in faith with our church family.',
     },
     slide3: {
       url: 'https://images.pixieset.com/859530621/eb4464332d0799cded36aef5d599ceca-xxlarge.jpg',
       alt: 'Church service and worship',
       eyebrow: 'WORSHIP',
       heading: 'Encounter God\'s Presence',
-      description: 'Join us in powerful worship that transforms hearts and minds.',
+      description: 'Come worship with us.',
     },
     // Additional slides can be added here
   },
@@ -95,6 +95,9 @@ export const serviceSchedule = {
   },
 }
 
+export const youtubeChannelId =
+  import.meta.env.VITE_YOUTUBE_CHANNEL_ID || 'UCRAdHhMSvLBgFXrJOJinaLA'
+
 /**
  * MICRO CHURCH ZONES DATA
  * Zone E marked as requiring confirmation
@@ -128,6 +131,42 @@ export const ministries = [
 export const fellowships = [
   { name: 'Legacy Church', subtitle: 'Youth', icon: 'Users', slug: 'legacy-church', url: 'https://images.pixieset.com/859530621/588acbef8412f328ff99ba7a038ca46e-xxlarge.jpg' },
   { name: 'Micro Churches', subtitle: '', icon: 'Users', slug: 'micro-churches' },
+]
+
+/**
+ * CHURCH DEPARTMENTS DATA
+ */
+export const churchDepartments = [
+  {
+    name: 'Ushering',
+    slug: 'ushering',
+    icon: 'DoorOpen',
+    description: 'Welcoming people, helping them find seats, and supporting the smooth running of services.',
+  },
+  {
+    name: 'Protocol',
+    slug: 'protocol',
+    icon: 'ShieldCheck',
+    description: 'Supporting our pastors, visiting ministers, and formal church programmes.',
+  },
+  {
+    name: 'Security',
+    slug: 'security',
+    icon: 'Shield',
+    description: 'Helping keep the church grounds, parking areas, and congregation safe during gatherings.',
+  },
+  {
+    name: 'Hospitality',
+    slug: 'hospitality',
+    icon: 'Coffee',
+    description: 'Welcoming and caring for guests, including providing refreshments.',
+  },
+  {
+    name: 'Media Team',
+    slug: 'media-team',
+    icon: 'Video',
+    description: 'Helping with sound, livestreams, photography, and visuals during services.',
+  },
 ]
 
 /**

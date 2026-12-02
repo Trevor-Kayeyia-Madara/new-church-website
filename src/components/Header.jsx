@@ -10,8 +10,8 @@ const aboutLinks = [
 
 const navItems = [
   { href: '/#dominion', label: 'School' },
-  { href: '/#sermons', label: 'Sermons & Live' },
-  { href: '/#events', label: 'Events' },
+  { to: '/sermons', label: 'Sermons & Live' },
+  { to: '/events', label: 'Events' },
 ]
 
 export default function Header() {
@@ -116,14 +116,32 @@ export default function Header() {
           >
             Ministries
           </Link>
+          <Link
+            to="/departments"
+            aria-current={pathname === '/departments' ? 'page' : undefined}
+            className={`font-label text-label-md xl:text-label-lg whitespace-nowrap ${pathname === '/departments' ? 'text-light-primary border-b-2 border-brand-gold pb-1' : 'text-light-on-surface-variant hover:text-light-primary'}`}
+          >
+            Departments
+          </Link>
           {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="font-label text-label-md xl:text-label-lg whitespace-nowrap text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-            >
-              {item.label}
-            </a>
+            item.to ? (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={pathname === item.to ? 'page' : undefined}
+                className={`font-label text-label-md xl:text-label-lg whitespace-nowrap transition-colors duration-state-change ${pathname === item.to ? 'text-light-primary border-b-2 border-brand-gold pb-1' : 'text-light-on-surface-variant hover:text-light-primary'}`}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.href}
+                href={item.href}
+                className="font-label text-label-md xl:text-label-lg whitespace-nowrap text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+              >
+                {item.label}
+              </a>
+            )
           ))}
         </nav>
 
@@ -208,15 +226,36 @@ export default function Header() {
                 Ministries
               </Link>
             </li>
+            <li>
+              <Link
+                to="/departments"
+                onClick={closeMenus}
+                aria-current={pathname === '/departments' ? 'page' : undefined}
+                className={`block py-2 font-label text-label-lg ${pathname === '/departments' ? 'text-light-primary' : 'text-light-on-surface hover:text-light-primary'}`}
+              >
+                Departments
+              </Link>
+            </li>
             {navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={closeMenus}
-                  className="block py-2 text-light-on-surface font-label text-label-lg hover:text-light-primary"
-                >
-                  {item.label}
-                </a>
+              <li key={item.to || item.href}>
+                {item.to ? (
+                  <Link
+                    to={item.to}
+                    onClick={closeMenus}
+                    aria-current={pathname === item.to ? 'page' : undefined}
+                    className={`block py-2 font-label text-label-lg ${pathname === item.to ? 'text-light-primary' : 'text-light-on-surface hover:text-light-primary'}`}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={item.href}
+                    onClick={closeMenus}
+                    className="block py-2 text-light-on-surface font-label text-label-lg hover:text-light-primary"
+                  >
+                    {item.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

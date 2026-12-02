@@ -46,7 +46,7 @@ export default function PastoralTeam() {
                 <h3 className="font-headline text-headline-md text-light-primary">Rev. Emmanuel &amp; Lucy Kokonyo</h3>
                 <div className="h-0.5 w-14 bg-brand-gold" aria-hidden="true" />
                 <p className="max-w-prose font-body text-body-lg text-light-on-surface-variant">
-                  Leading DC Utawala with vision, compassion, and unwavering commitment to God&apos;s Word and our community&apos;s transformation.
+                  Rev. Emmanuel and Lucy Kokonyo serve as the senior pastors of Deliverance Church International – Utawala.
                 </p>
               </div>
             </article>
@@ -74,7 +74,7 @@ export default function PastoralTeam() {
             <div className="max-w-xl">
               <h2 className="font-headline text-headline-md">Connect With Our Pastoral Team</h2>
               <p className="mt-2 font-body text-body-md text-light-on-primary-container">
-                Our pastoral team is available to discuss how you can best serve and grow in your faith journey with us.
+                Get in touch with our pastoral team to learn more about church life and ways to serve.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

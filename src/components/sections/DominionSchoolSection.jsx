@@ -23,7 +23,7 @@ export default function DominionSchoolSection() {
                 Dominion Educational Center
               </span>
               <span className="font-body text-body-sm text-light-on-surface-variant">
-                School Campus Photo Placeholder
+                School photograph to be added
               </span>
             </div>
           </div>
@@ -31,15 +31,14 @@ export default function DominionSchoolSection() {
           {/* Content */}
           <div className="lg:col-span-6 flex flex-col gap-gutter-md">
             <span className="font-label text-label-md uppercase text-light-secondary tracking-widest">
-              Institutional Excellence
+              Our School
             </span>
             <h2 className="font-headline text-headline-lg text-light-primary text-balance">
               Dominion Educational Center
             </h2>
             <p className="font-body text-body-lg text-light-on-tertiary-container text-pretty">
-              A Christ-centered school under Deliverance Church International – Utawala, dedicated to 
-              holistic education, character formation, and academic excellence that transforms young minds 
-              and prepares leaders for tomorrow.
+              Dominion Educational Center is a Christ-centered school under Deliverance Church
+              International – Utawala, supporting children in their learning and growth.
             </p>
 
             {/* Programmes Grid */}

@@ -17,31 +17,31 @@ export default function HeroSection() {
             </div>
 
             <h1 className="font-display text-display-lg text-light-on-primary text-balance">
-              A Place to Belong, <span className="italic text-brand-gold-bright">Grow</span>, and Serve.
+              Welcome to <span className="italic text-brand-gold-bright">DC Utawala.</span>
             </h1>
 
             <p className="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
-              Join a vibrant, Christ-centered international church family welcoming every generation into 
-              worship, fellowship, discipleship, and purposeful service to God and our community.
+              Come worship with us, grow in faith, and share life with our church family in Utawala.
+              There is a place for you here.
             </p>
 
             <div className="flex flex-wrap items-center gap-gutter-md pt-2">
-              {/* Watch Live Service Button */}
+              {/* Sermons link */}
               <a
                 href="#sermons"
                 className="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-brand-gold transition-colors duration-state-change ease-state-change"
               >
                 <Play size={20} aria-hidden="true" />
-                <span className="font-label text-label-lg">Watch Live Service</span>
+                <span className="font-label text-label-lg">Watch a Sermon</span>
               </a>
 
-              {/* Plan Your Visit Button */}
+              {/* Ministries link */}
               <a
                 href="#ministries"
                 className="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-full border border-brand-gold-bright text-light-on-primary hover:bg-light-primary transition-colors duration-state-change ease-state-change"
               >
                 <UserPlus size={20} aria-hidden="true" />
-                <span className="font-label text-label-lg">Plan Your Visit</span>
+                <span className="font-label text-label-lg">Our Ministries</span>
               </a>
             </div>
 
@@ -84,11 +84,11 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              {/* Next Gathering Card */}
+              {/* Sunday Service Card */}
               <div className="rounded-lg bg-light-surface-container-lowest text-light-on-surface p-4 border-l-4 border-brand-gold flex items-center justify-between gap-gutter-md">
                 <div className="flex flex-col">
                   <span className="font-label text-label-sm uppercase text-light-secondary">
-                    Next Gathering
+                    Sunday Service
                   </span>
                   <span className="font-title text-title-sm text-light-primary">
                     Sunday 9:30 AM

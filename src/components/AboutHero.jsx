@@ -13,7 +13,7 @@ export default function AboutHero({ title, emphasis, ending, description, photoL
             <ChevronRight size={14} aria-hidden="true" />
             <span className="text-light-on-primary" aria-current="page">{title}</span>
           </nav>
-          <h1 className="font-display text-[32px] leading-[38px] font-bold tracking-[-0.5px] text-light-on-primary text-balance md:text-[60px] md:leading-[66px] md:tracking-[-1px]">
+          <h1 className="font-display text-[32px] leading-9.5 font-bold tracking-[-0.5px] text-light-on-primary text-balance md:text-[60px] md:leading-[66px] md:tracking-[-1px]">
             Our <span className="italic text-brand-gold-bright">{emphasis}</span> {ending}
           </h1>
           <p className="max-w-prose font-body text-[14px] leading-[22px] text-light-on-primary-container md:text-[16px] md:leading-[26px]">

@@ -13,19 +13,19 @@ const journey = [
     chapter: 'Growth',
     title: 'Building Community',
     detail:
-      'In 2009, the church moved to its current grounds and grew from a small gathering into a vibrant community of believers, establishing ministries to serve different generations.',
+      'In 2009, the church moved to its current grounds. The congregation grew, and ministries were established to serve different generations.',
   },
   {
     chapter: 'Expansion',
-    title: 'Reaching More Souls',
+    title: 'Serving Beyond the Church',
     detail:
       'The church launched outreach programs, community services, and a church school to serve the wider community and disciple the next generation.',
   },
   {
     chapter: 'Present',
-    title: 'Transforming Nations',
+    title: 'Our Church Today',
     detail:
-      'Today, we continue to equip believers for the mission of God, expanding our vision to transform and empower Africa and beyond.',
+      'Today, we continue to equip believers for the mission of God, with a vision to serve people in Africa and beyond.',
   },
 ]
 
@@ -38,13 +38,13 @@ export default function OurJourney() {
           title="Our Journey"
           emphasis="Journey"
           ending=""
-          description="The story of how God has led us to where we are — and where He is taking us next."
+          description="The story of our church, from its beginnings in Utawala to today."
           photoLabel="Heritage Photograph"
         />
         <section className="border-b border-light-outline-variant bg-light-surface py-10 md:py-20">
           <div className="mx-auto max-w-7xl px-5 md:px-page-margin">
             <h2 className="font-headline text-[26px] leading-[32px] font-bold text-light-primary md:text-[36px] md:leading-[42px]">
-              Four Chapters of Growth
+              Our Story
             </h2>
             <ol className="mt-6 grid gap-4 sm:grid-cols-2 md:gap-6">
               {journey.map((step, index) => (

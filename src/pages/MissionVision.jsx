@@ -20,7 +20,7 @@ export default function MissionVision() {
           title="Mission & Vision"
           emphasis="Mission"
           ending="& Vision"
-          description="Equipping believers for the mission of God and transforming lives in Africa and beyond."
+          description="Learn about the mission, vision, and values that guide our church."
           photoLabel="Worship & Calling Photograph"
         />
 
@@ -37,9 +37,8 @@ export default function MissionVision() {
                 “To Equip Mankind For The Mission Of God.”
               </p>
               <p className="font-body text-body-md text-light-on-primary-container">
-                We believe every believer is called to participate in God&apos;s great commission.
-                Our mission is to equip individuals with the tools, knowledge, and spiritual
-                foundation needed to fulfill their calling in ministry and daily life.
+                We believe every believer has a part in God&apos;s mission. We want to help people
+                grow in faith and serve God in church and in daily life.
               </p>
             </article>
             <article className="flex flex-col gap-4 rounded-3xl border border-brand-gold/40 bg-light-tertiary-container p-6 text-light-on-tertiary-container md:p-10">
@@ -53,9 +52,8 @@ export default function MissionVision() {
                 “The Apostolic Church Of Choice transforming &amp; empowering mankind in Africa and beyond.”
               </p>
               <p className="font-body text-body-md">
-                We envision a church that serves as a beacon of hope, transformation, and empowerment
-                across Africa and the nations. Through excellence in worship, teaching, and service,
-                we aim to be the church of choice for families seeking spiritual growth.
+                We seek to serve and equip people in Africa and beyond through worship,
+                teaching, and service.
               </p>
             </article>
           </div>
@@ -78,9 +76,9 @@ export default function MissionVision() {
         <section className="bg-light-surface px-5 py-10 md:px-page-margin md:py-16">
           <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-3xl bg-light-primary-container p-6 text-light-on-primary md:flex-row md:items-center md:justify-between md:p-10">
             <div className="max-w-xl">
-              <h2 className="font-headline text-headline-md">Walk Through Our Story &amp; Leadership</h2>
+              <h2 className="font-headline text-headline-md">Our Story &amp; Leadership</h2>
               <p className="mt-2 font-body text-body-md text-light-on-primary-container">
-                Discover how God has led Deliverance Church International – Utawala and meet our pastoral team.
+                Read our story and meet the people serving on our pastoral team.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

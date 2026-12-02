@@ -4,6 +4,9 @@ import MissionVision from './pages/MissionVision'
 import OurJourney from './pages/OurJourney'
 import PastoralTeam from './pages/PastoralTeam'
 import Ministries from './pages/Ministries'
+import Departments from './pages/Departments'
+import SermonsPage from './pages/SermonsPage'
+import EventsPage from './pages/EventsPage'
 
 function App() {
   return (
@@ -14,6 +17,9 @@ function App() {
         <Route path="/pastoral-team" element={<PastoralTeam />} />
         <Route path="/mission-vision" element={<MissionVision />} />
         <Route path="/ministries" element={<Ministries />} />
+        <Route path="/departments" element={<Departments />} />
+        <Route path="/sermons" element={<SermonsPage />} />
+        <Route path="/events" element={<EventsPage />} />
       </Routes>
     </div>
   )
