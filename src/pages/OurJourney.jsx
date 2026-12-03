@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async'
 import AboutHero from '../components/AboutHero'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -31,16 +32,26 @@ const journey = [
 
 export default function OurJourney() {
   return (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
-      <Header />
-      <main className="flex-1">
-        <AboutHero
-          title="Our Journey"
-          emphasis="Journey"
-          ending=""
-          description="The story of our church, from its beginnings in Utawala to today."
-          photoLabel="Heritage Photograph"
-        />
+    <>
+      <Helmet>
+        <title>Our Journey | Deliverance Church Int'l Utawala</title>
+        <meta name="description" content="Discover the story of Deliverance Church International – Utawala, from its humble beginnings in 2008 to the growing church community today serving Nairobi and beyond." />
+        <link rel="canonical" href="https://new-church-website-nine.vercel.app/our-journey" />
+        <meta property="og:title" content="Our Journey | Deliverance Church Int'l Utawala" />
+        <meta property="og:description" content="Discover the story of our church, from its humble beginnings in 2008 to the growing church community today." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://new-church-website-nine.vercel.app/our-journey" />
+      </Helmet>
+      <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
+        <Header />
+        <main className="flex-1">
+          <AboutHero
+            title="Our Journey"
+            emphasis="Journey"
+            ending=""
+            description="The story of our church, from its beginnings in Utawala to today."
+            photoLabel="Heritage Photograph"
+          />
         <section className="border-b border-light-outline-variant bg-light-surface py-10 md:py-20">
           <div className="mx-auto max-w-7xl px-5 md:px-page-margin">
             <h2 className="font-headline text-[26px] leading-[32px] font-bold text-light-primary md:text-[36px] md:leading-[42px]">
@@ -69,5 +80,6 @@ export default function OurJourney() {
       </main>
       <Footer />
     </div>
+    </>
   )
 }

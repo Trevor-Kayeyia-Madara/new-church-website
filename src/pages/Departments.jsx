@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async'
 import { ArrowRight, Camera, ChevronRight, Coffee, DoorOpen, Shield, ShieldCheck, Video } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
@@ -63,10 +64,20 @@ function DepartmentCard({ department, index }) {
 
 export default function Departments() {
   return (
-    <div className="flex min-h-screen flex-col bg-light-surface font-body text-light-on-surface antialiased">
-      <Header />
-      <main id="top" className="flex-1">
-        <section className="border-b-4 border-brand-gold bg-light-primary-container text-light-on-primary">
+    <>
+      <Helmet>
+        <title>Church Departments | Deliverance Church Int'l Utawala</title>
+        <meta name="description" content="Meet the service teams at Deliverance Church International – Utawala, including ushering, protocol, security, hospitality, and media departments." />
+        <link rel="canonical" href="https://new-church-website-nine.vercel.app/departments" />
+        <meta property="og:title" content="Church Departments | Deliverance Church Int'l Utawala" />
+        <meta property="og:description" content="Meet the teams who welcome people, support our services, and help care for the church." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://new-church-website-nine.vercel.app/departments" />
+      </Helmet>
+      <div className="flex min-h-screen flex-col bg-light-surface font-body text-light-on-surface antialiased">
+        <Header />
+        <main id="top" className="flex-1">
+          <section className="border-b-4 border-brand-gold bg-light-primary-container text-light-on-primary">
           <div className="mx-auto flex max-w-7xl flex-col-reverse gap-gutter-lg px-5 py-8 md:px-6 md:py-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-gutter-xl lg:px-8 lg:py-12 xl:px-page-margin xl:py-16">
             <div className="flex flex-col gap-gutter-md">
               <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs font-label text-label-md text-brand-gold-bright">
@@ -147,5 +158,6 @@ export default function Departments() {
       </main>
       <Footer />
     </div>
+    </>
   )
 }

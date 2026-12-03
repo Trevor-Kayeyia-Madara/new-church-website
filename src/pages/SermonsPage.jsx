@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async'
 import { ArrowUpRight, Radio } from 'lucide-react'
 import AboutHero from '../components/AboutHero'
 import Footer from '../components/Footer'
@@ -9,16 +10,26 @@ const liveStreamUrl = `https://www.youtube.com/channel/${youtubeChannelId}/live`
 
 export default function SermonsPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-light-surface font-body text-light-on-surface antialiased">
-      <Header />
-      <main className="flex-1">
-        <AboutHero
-          title="Sermons & Live"
-          emphasis="Sermons"
-          ending="& Live"
-          description="Catch up on a message or join us online when a service is live."
-          photoLabel="Worship & Teaching"
-        />
+    <>
+      <Helmet>
+        <title>Sermons & Live Stream | Deliverance Church Int'l Utawala</title>
+        <meta name="description" content="Watch sermons and join live services from Deliverance Church International – Utawala. Catch up on messages or worship with us online." />
+        <link rel="canonical" href="https://new-church-website-nine.vercel.app/sermons" />
+        <meta property="og:title" content="Sermons & Live Stream | Deliverance Church Int'l Utawala" />
+        <meta property="og:description" content="Watch sermons and join live services from Deliverance Church International – Utawala." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://new-church-website-nine.vercel.app/sermons" />
+      </Helmet>
+      <div className="flex min-h-screen flex-col bg-light-surface font-body text-light-on-surface antialiased">
+        <Header />
+        <main className="flex-1">
+          <AboutHero
+            title="Sermons & Live"
+            emphasis="Sermons"
+            ending="& Live"
+            description="Catch up on a message or join us online when a service is live."
+            photoLabel="Worship & Teaching"
+          />
 
         <SermonsSection />
 
@@ -61,5 +72,6 @@ export default function SermonsPage() {
       </main>
       <Footer />
     </div>
+    </>
   )
 }

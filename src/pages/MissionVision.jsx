@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async'
 import { ArrowRight, BookOpen, Eye, Heart, Lightbulb, Target, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AboutHero from '../components/AboutHero'
@@ -13,16 +14,26 @@ const values = [
 
 export default function MissionVision() {
   return (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
-      <Header />
-      <main className="flex-1">
-        <AboutHero
-          title="Mission & Vision"
-          emphasis="Mission"
-          ending="& Vision"
-          description="Learn about the mission, vision, and values that guide our church."
-          photoLabel="Worship & Calling Photograph"
-        />
+    <>
+      <Helmet>
+        <title>Mission & Vision | Deliverance Church Int'l Utawala</title>
+        <meta name="description" content="Learn about Deliverance Church International – Utawala's mission to equip mankind for the mission of God, and our vision to transform and empower people in Africa and beyond." />
+        <link rel="canonical" href="https://new-church-website-nine.vercel.app/mission-vision" />
+        <meta property="og:title" content="Mission & Vision | Deliverance Church Int'l Utawala" />
+        <meta property="og:description" content="Learn about our mission to equip mankind for the mission of God, and our vision to transform and empower people in Africa and beyond." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://new-church-website-nine.vercel.app/mission-vision" />
+      </Helmet>
+      <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
+        <Header />
+        <main className="flex-1">
+          <AboutHero
+            title="Mission & Vision"
+            emphasis="Mission"
+            ending="& Vision"
+            description="Learn about the mission, vision, and values that guide our church."
+            photoLabel="Worship & Calling Photograph"
+          />
 
         <section className="border-b border-light-outline-variant bg-light-surface py-10 md:py-20">
           <div className="mx-auto grid max-w-7xl gap-4 px-5 md:grid-cols-2 md:gap-8 md:px-page-margin">
@@ -94,5 +105,6 @@ export default function MissionVision() {
       </main>
       <Footer />
     </div>
+    </>
   )
 }

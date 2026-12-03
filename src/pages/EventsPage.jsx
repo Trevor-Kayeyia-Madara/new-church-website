@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async'
 import { CalendarDays } from 'lucide-react'
 import AboutHero from '../components/AboutHero'
 import Footer from '../components/Footer'
@@ -6,16 +7,26 @@ import EventsSection from '../components/sections/EventsSection'
 
 export default function EventsPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-light-surface font-body text-light-on-surface antialiased">
-      <Header />
-      <main className="flex-1">
-        <AboutHero
-          title="Events & Gatherings"
-          emphasis="Events"
-          ending="at DCI Utawala"
-          description="Find out when we meet for services and fellowship, and check back for special events."
-          photoLabel="Church Gatherings"
-        />
+    <>
+      <Helmet>
+        <title>Events & Gatherings | Deliverance Church Int'l Utawala</title>
+        <meta name="description" content="Find out when Deliverance Church International – Utawala meets for services and fellowship. Check our service schedule and upcoming special events." />
+        <link rel="canonical" href="https://new-church-website-nine.vercel.app/events" />
+        <meta property="og:title" content="Events & Gatherings | Deliverance Church Int'l Utawala" />
+        <meta property="og:description" content="Find out when we meet for services and fellowship, and check back for special events." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://new-church-website-nine.vercel.app/events" />
+      </Helmet>
+      <div className="flex min-h-screen flex-col bg-light-surface font-body text-light-on-surface antialiased">
+        <Header />
+        <main className="flex-1">
+          <AboutHero
+            title="Events & Gatherings"
+            emphasis="Events"
+            ending="at DCI Utawala"
+            description="Find out when we meet for services and fellowship, and check back for special events."
+            photoLabel="Church Gatherings"
+          />
 
         <EventsSection showAllLink={false} />
 
@@ -37,5 +48,6 @@ export default function EventsPage() {
       </main>
       <Footer />
     </div>
+    </>
   )
 }

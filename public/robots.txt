@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://new-church-website-nine.vercel.app/sitemap.xml

@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async'
 import { ArrowRight, UserRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AboutHero from '../components/AboutHero'
@@ -20,16 +21,26 @@ const pastors = [
 
 export default function PastoralTeam() {
   return (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
-      <Header />
-      <main className="flex-1">
-        <AboutHero
-          title="Pastoral Team"
-          emphasis="Pastoral"
-          ending="Team"
-          description="Meet the pastors serving Deliverance Church International – Utawala."
-          photoLabel="Pastoral Team Group Photograph"
-        />
+    <>
+      <Helmet>
+        <title>Pastoral Team | Deliverance Church Int'l Utawala</title>
+        <meta name="description" content="Meet the pastoral team serving at Deliverance Church International – Utawala, led by Senior Pastors Rev. Emmanuel and Lucy Kokonyo." />
+        <link rel="canonical" href="https://new-church-website-nine.vercel.app/pastoral-team" />
+        <meta property="og:title" content="Pastoral Team | Deliverance Church Int'l Utawala" />
+        <meta property="og:description" content="Meet the pastoral team serving at Deliverance Church International – Utawala." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://new-church-website-nine.vercel.app/pastoral-team" />
+      </Helmet>
+      <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
+        <Header />
+        <main className="flex-1">
+          <AboutHero
+            title="Pastoral Team"
+            emphasis="Pastoral"
+            ending="Team"
+            description="Meet the pastors serving Deliverance Church International – Utawala."
+            photoLabel="Pastoral Team Group Photograph"
+          />
 
         <section className="border-b border-light-outline-variant bg-light-surface py-10 md:py-20">
           <div className="mx-auto max-w-7xl px-5 md:px-page-margin">
@@ -46,7 +57,10 @@ export default function PastoralTeam() {
                 <h3 className="font-headline text-headline-md text-light-primary">Rev. Emmanuel &amp; Lucy Kokonyo</h3>
                 <div className="h-0.5 w-14 bg-brand-gold" aria-hidden="true" />
                 <p className="max-w-prose font-body text-body-lg text-light-on-surface-variant">
-                  Rev. Emmanuel and Lucy Kokonyo serve as the senior pastors of Deliverance Church International – Utawala.
+                  Rev. Emmanuel Kokonyo has served in ministry since the 2000s. In 2009, he and Lucy became Senior Pastors of Deliverance Church International – Utawala, coming from Athi River Deliverance Church.
+                </p>
+                <p className="max-w-prose font-body text-body-lg text-light-on-surface-variant">
+                  Rev. Emmanuel teaches about prayer, the Holy Spirit, and the teachings of Jesus. He also speaks about evangelism, giving, and the importance of order in church life.
                 </p>
               </div>
             </article>
@@ -90,5 +104,6 @@ export default function PastoralTeam() {
       </main>
       <Footer />
     </div>
+    </>
   )
 }
