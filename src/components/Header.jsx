@@ -9,7 +9,6 @@ const aboutLinks = [
 ]
 
 const navItems = [
-  { href: '/#dominion', label: 'School' },
   { to: '/sermons', label: 'Sermons & Live' },
   { to: '/events', label: 'Events' },
 ]
