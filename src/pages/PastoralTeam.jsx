@@ -83,7 +83,7 @@ export default function PastoralTeam() {
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {pastors.map((pastor) => (
                 <li key={pastor.name} className="flex items-center gap-4 overflow-hidden rounded-3xl border border-light-outline-variant bg-light-surface-container-lowest p-4 lg:flex-col lg:items-stretch lg:gap-0 lg:p-0">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-light-surface-container text-light-primary lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-none lg:border-b lg:border-light-outline-variant">
+                  <div className="flex aspect-[4/3] w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl sm:w-32 bg-light-surface-container text-light-primary lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-none lg:border-b lg:border-light-outline-variant">
                     {pastor.images?.length ? (
                       <div className="grid h-full w-full grid-cols-2 gap-px bg-light-outline-variant">
                         {pastor.images.map((src, i) => (
