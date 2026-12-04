@@ -53,10 +53,16 @@ async function prerender() {
 
   try {
     server = await startServer()
-    browser = await puppeteer.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
-    })
+    try {
+      browser = await puppeteer.launch({
+        headless: true,
+        args: ['--no-sandbox', '--disable-setuid-sandbox'],
+      })
+    } catch (error) {
+      // Hosts such as Vercel may not provide Chrome; the SPA build is still valid.
+      console.warn(`Prerender skipped: could not launch Chrome (${error.message.split('\n')[0]})`)
+      return
+    }
 
     for (const route of routes) {
       const page = await browser.newPage()
