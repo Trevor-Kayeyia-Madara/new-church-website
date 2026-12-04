@@ -34,6 +34,7 @@ export default function MissionVision() {
             ending="& Vision"
             description="Learn about the mission, vision, and values that guide our church."
             photoLabel="Worship & Calling Photograph"
+            image="https://images.pixieset.com/395227521/eeeb1128ed0f1200c07ab5fd28290e06-large.jpg"
           />
 
         <section className="border-b border-light-outline-variant bg-light-surface py-10 md:py-20">

@@ -45,6 +45,7 @@ export default function PastoralTeam() {
             ending="Team"
             description="Meet the pastors serving Deliverance Church International – Utawala."
             photoLabel="Pastoral Team Group Photograph"
+            image="https://images.pixieset.com/472938421/86cacf6fe84bec554edace08d1a9b454-large.jpg"
           />
 
         <section className="border-b border-light-outline-variant bg-light-surface py-10 md:py-20">
