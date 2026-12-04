@@ -20,10 +20,13 @@ export default function LeadershipSection() {
             <div className="h-0.5 w-10 bg-brand-gold" aria-hidden="true" />
             <div className="flex max-w-prose flex-col gap-gutter-md font-body text-body-lg text-light-on-surface-variant">
               <p>
-                Dear friend, whether you’re visiting for the first time, returning after a while, or still exploring faith, we’re so glad you’re here. You don’t need to have everything figured out before you come. Come as you are.
+                Welcome to Deliverance Church Int’l – Utawala. Whether you have walked with the Lord for many years or are taking your first step towards Him, there is a place for you in our family here on Utawala Road.
               </p>
               <p>
-                As your pastors, our prayer is that you’ll encounter Jesus, find strength for everyday life, and discover a family that will walk with you, pray with you, and celebrate with you. There’s a place for you here, and we’d love to welcome you in person.
+                We are a church built around one calling: to equip mankind for the mission of God. Every service, every ministry and every fellowship exists to help you know Christ deeply, grow in His Word, and carry His love into your home, your work and our nation.
+              </p>
+              <p>
+                Come as you are — bring your family, your questions and your story. It would be my joy to welcome you personally and to pray with you. You are not a visitor here for long; you are family from the moment you step in.
               </p>
             </div>
             <p className="font-body text-body-sm text-light-on-surface-variant">
