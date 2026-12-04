@@ -7,6 +7,7 @@ import Ministries from './pages/Ministries'
 import Departments from './pages/Departments'
 import SermonsPage from './pages/SermonsPage'
 import EventsPage from './pages/EventsPage'
+import GalleryPage from './pages/GalleryPage'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Route path="/departments" element={<Departments />} />
         <Route path="/sermons" element={<SermonsPage />} />
         <Route path="/events" element={<EventsPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
       </Routes>
     </div>
   )

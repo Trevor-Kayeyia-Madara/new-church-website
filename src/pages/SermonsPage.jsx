@@ -29,6 +29,7 @@ export default function SermonsPage() {
             ending="& Live"
             description="Catch up on a message or join us online when a service is live."
             photoLabel="Worship & Teaching"
+            image='https://images.pixieset.com/182312721/694c7f774e060c0a1969cb444b3a96bd-xlarge.jpg'
           />
 
         <SermonsSection />

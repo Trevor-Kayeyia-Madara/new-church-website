@@ -20,6 +20,7 @@ const routes = [
   '/departments',
   '/sermons',
   '/events',
+  '/gallery',
 ]
 
 function startServer() {

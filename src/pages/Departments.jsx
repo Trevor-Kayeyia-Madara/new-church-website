@@ -1,26 +1,25 @@
 import { Helmet } from 'react-helmet-async'
-import { ArrowRight, Camera, ChevronRight } from 'lucide-react'
+import { ArrowRight, Camera, ChevronRight, Coffee, DoorOpen, Shield, ShieldCheck, Video } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { churchDepartments } from '../data/homepageImages'
 
+const departmentIcons = { Coffee, DoorOpen, Shield, ShieldCheck, Video }
+
 function DepartmentCard({ department }) {
+  const Icon = departmentIcons[department.icon]
+
   return (
     <article
       id={department.slug}
       className="flex h-full flex-col overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest"
     >
-      {department.imgUrl && (
-        <img
-          src={department.imgUrl}
-          alt={department.name}
-          loading="lazy"
-          className="aspect-[16/10] w-full object-cover object-top"
-        />
-      )}
       <div className="flex flex-1 flex-col justify-between gap-gutter-md p-4 md:p-5 xl:p-6">
         <div className="flex flex-col gap-gutter-xs">
+          <span className="mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-light-primary-container text-brand-gold-bright">
+            <Icon size={26} aria-hidden="true" />
+          </span>
           <h3 className="font-title text-title-sm text-light-primary xl:text-title-lg">
             {department.name}
           </h3>

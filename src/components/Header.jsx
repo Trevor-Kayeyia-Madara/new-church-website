@@ -11,6 +11,7 @@ const aboutLinks = [
 const navItems = [
   { to: '/sermons', label: 'Sermons & Live' },
   { to: '/events', label: 'Events' },
+  { to: '/gallery', label: 'Gallery' },
 ]
 
 export default function Header() {

@@ -39,6 +39,7 @@ export default function Footer() {
             <nav className="flex flex-col gap-2">
               <Link to="/sermons" className="text-sm text-white/90 hover:text-accent transition-colors">Sermons & Live</Link>
               <Link to="/events" className="text-sm text-white/90 hover:text-accent transition-colors">Events</Link>
+              <Link to="/gallery" className="text-sm text-white/90 hover:text-accent transition-colors">Gallery</Link>
               <Link to="/give" className="text-sm text-white/90 hover:text-accent transition-colors">Giving</Link>
             </nav>
           </div>
