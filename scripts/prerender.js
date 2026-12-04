@@ -1,12 +1,15 @@
 import puppeteer from 'puppeteer'
-import { fileURLToPath } from 'url'
-import { dirname, join } from 'path'
-import { existsSync, mkdirSync, writeFileSync } from 'fs'
-import { createServer } from 'http'
 import serveHandler from 'serve-handler'
+import { createServer } from 'node:http'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
+const distDir = join(__dirname, '..', 'dist')
+const port = Number(process.env.PRERENDER_PORT || 4173)
+const baseUrl = `http://127.0.0.1:${port}`
 
 const routes = [
   '/',
@@ -16,99 +19,91 @@ const routes = [
   '/ministries',
   '/departments',
   '/sermons',
-  '/events'
+  '/events',
 ]
 
-const baseUrl = 'http://localhost:4173'
-const distDir = join(__dirname, '..', 'dist')
-
-async function startServer() {
-  return new Promise((resolve) => {
-    const server = createServer(async (req, res) => {
-      await handler(req, res, {
-        public: distDir,
-        cleanUrls: true,
-        rewrites: [
-          { source: '/(.*)', destination: '/index.html' }
-        ]
-      })
+function startServer() {
+  const server = createServer((req, res) => {
+    // Serve already-built files first; fall back to the SPA entry for routes
+    // that are about to be rendered by React Router.
+    serveHandler(req, res, {
+      public: distDir,
+      cleanUrls: true,
+      rewrites: [{ source: '/(.*)', destination: '/index.html' }],
     })
+  })
 
-    server.listen(4173, () => {
-      console.log('Preview server started on port 4173')
+  return new Promise((resolve, reject) => {
+    server.once('error', reject)
+    server.listen(port, '127.0.0.1', () => {
+      server.off('error', reject)
+      console.log(`Prerender preview server listening on ${port}`)
       resolve(server)
     })
   })
 }
 
 async function prerender() {
-  console.log('Starting prerendering...')
-
-  // Check if dist directory exists
-  if (!existsSync(distDir)) {
-    console.error('Error: dist directory not found. Please run "npm run build" first.')
-    process.exit(1)
+  if (!existsSync(join(distDir, 'index.html'))) {
+    throw new Error('dist/index.html not found. Run the Vite production build first.')
   }
 
   let server
+  let browser
+
   try {
-    // Start the server
     server = await startServer()
-
-    // Wait for server to be ready
-    await new Promise(resolve => setTimeout(resolve, 1000))
-
-    const browser = await puppeteer.launch({
-      headless: 'new',
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
+    browser = await puppeteer.launch({
+      headless: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
     })
 
-    try {
-      for (const route of routes) {
-        console.log(`Prerendering: ${route}`)
-        const page = await browser.newPage()
-        const url = `${baseUrl}${route}`
+    for (const route of routes) {
+      const page = await browser.newPage()
+      try {
+        const response = await page.goto(`${baseUrl}${route}`, {
+          waitUntil: 'networkidle2',
+          timeout: 60000,
+        })
 
-        await page.goto(url, { waitUntil: 'networkidle0' })
-
-        // Get the HTML after JavaScript execution
-        const html = await page.content()
-
-        // Determine the output path
-        let outputPath
-        if (route === '/') {
-          outputPath = join(distDir, 'index.html')
-        } else {
-          // Create directory structure for nested routes
-          const routePath = route.slice(1) // Remove leading slash
-          const dirPath = join(distDir, routePath)
-          if (!existsSync(dirPath)) {
-            mkdirSync(dirPath, { recursive: true })
-          }
-          outputPath = join(dirPath, 'index.html')
+        if (!response || !response.ok()) {
+          throw new Error(`Route ${route} returned HTTP ${response?.status() ?? 'no response'}`)
         }
 
-        // Write the prerendered HTML
-        writeFileSync(outputPath, html)
-        console.log(`✓ Saved: ${outputPath}`)
+        await page.waitForFunction(() => {
+          const root = document.querySelector('#root')
+          return root && root.children.length > 0 && root.innerText.trim().length > 0
+        }, { timeout: 30000 })
 
+        // Allow Helmet and any final React effects to update document metadata.
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+
+        const html = await page.content()
+        if (!html.includes('id="root"') || html.includes('<div id="root"></div>')) {
+          throw new Error(`Route ${route} did not produce populated root HTML`)
+        }
+
+        const outputDir = route === '/'
+          ? distDir
+          : join(distDir, route.replace(/^\/+/, ''))
+        mkdirSync(outputDir, { recursive: true })
+        const outputPath = join(outputDir, 'index.html')
+        writeFileSync(outputPath, html, 'utf8')
+
+        console.log(`✓ Prerendered ${route} -> ${outputPath}`)
+      } finally {
         await page.close()
       }
+    }
 
-      console.log('Prerendering complete!')
-    } catch (error) {
-      console.error('Prerendering error:', error)
-      throw error
-    } finally {
-      await browser.close()
-    }
+    console.log(`Prerender complete: ${routes.length} public routes rendered.`)
   } finally {
-    if (server) {
-      server.close()
-      console.log('Preview server stopped')
-    }
+    if (browser) await browser.close()
+    if (server) await new Promise(resolve => server.close(resolve))
   }
 }
 
-// Run prerendering
-prerender().catch(console.error)
+prerender().catch(error => {
+  console.error('Prerender failed:', error)
+  process.exitCode = 1
+})
