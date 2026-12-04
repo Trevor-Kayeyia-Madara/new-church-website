@@ -12,6 +12,7 @@ const navItems = [
   { to: '/sermons', label: 'Sermons & Live' },
   { to: '/events', label: 'Events' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/prayer-giving', label: 'Prayer & Giving' },
 ]
 
 export default function Header() {
@@ -147,14 +148,14 @@ export default function Header() {
 
         <div className="flex items-center gap-gutter-sm shrink-0">
           <a
-            href="/#involved"
+            href="/prayer-giving#giving"
             onClick={closeMenus}
             className="lg:hidden inline-flex min-h-11 items-center justify-center rounded-full bg-light-secondary-container px-3.5 text-light-on-secondary-container"
           >
             <span className="font-label text-label-md">Give</span>
           </a>
           <a
-            href="/#involved"
+            href="/prayer-giving#giving"
             className="hidden lg:inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-brand-gold transition-colors duration-state-change ease-state-change whitespace-nowrap"
           >
             <Heart size={16} aria-hidden="true" />

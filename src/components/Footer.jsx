@@ -4,7 +4,7 @@ import { footerContact } from '../data/homepageImages'
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-maroon text-white py-12">
+    <footer id="contact" className="bg-brand-maroon text-white py-12">
       <div className="w-full px-6 md:px-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Church Identity */}
@@ -40,7 +40,7 @@ export default function Footer() {
               <Link to="/sermons" className="text-sm text-white/90 hover:text-accent transition-colors">Sermons & Live</Link>
               <Link to="/events" className="text-sm text-white/90 hover:text-accent transition-colors">Events</Link>
               <Link to="/gallery" className="text-sm text-white/90 hover:text-accent transition-colors">Gallery</Link>
-              <Link to="/give" className="text-sm text-white/90 hover:text-accent transition-colors">Giving</Link>
+              <Link to="/prayer-giving" className="text-sm text-white/90 hover:text-accent transition-colors">Prayer &amp; Giving</Link>
             </nav>
           </div>
 

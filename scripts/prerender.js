@@ -21,6 +21,7 @@ const routes = [
   '/sermons',
   '/events',
   '/gallery',
+  '/prayer-giving',
 ]
 
 function startServer() {
