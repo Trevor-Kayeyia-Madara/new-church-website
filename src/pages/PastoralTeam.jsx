@@ -7,18 +7,22 @@ import Footer from '../components/Footer'
 import { homepageImages } from '../data/homepageImages'
 
 // Put photos in public/pastors/ and set `image` (e.g. '/pastors/william-ouna.jpg').
+// Optional `images` (two URLs) shows a couple side by side in one frame.
 // Optional `position` adjusts the crop, e.g. 'center 0%' shows more headroom.
 const pastors = [
   { name: 'Pst. William Ouna', image: '' },
   { name: 'Pst. David and Electina Miyera', image: '' },
   { name: 'Pst. Denis and Nelly Kirogo', image: '' },
   { name: 'Pst. Abubakar Seif', image: 'https://images.pixieset.com/926531021/a9ea14c7545e716c66aa6f8dde10f860-medium.jpg' },
-  { name: 'Pst. James and Olive Theuri', image: '' },
+  { name: 'Pst. James and Olive Theuri', image: 'https://images.pixieset.com/182312721/d2106645e413a1c716b33ff51c7a9819-large.jpg', imageScale: 1.65, imageOrigin: '61% 50%' },
   { name: 'Pst. Gershon and Phoebe Mwau', image: '' },
-  { name: 'Pst. Anderson and Rose Mureithi', image: '' },
+  { name: 'Pst. Anderson and Rose Mureithi', image: 'https://images.pixieset.com/859530621/b09967713902397837d25cb1af68503e-large.jpg', imageScale: 1.7 },
   { name: 'Pst. Charles and Mary', image: '' },
   { name: 'Pst. Josiah and Lucy Kamau', image: '' },
-  { name: 'Pst. Beatrice and Amos Mwasamwanja', image: '' },
+  { name: 'Pst. Beatrice and Amos Mwasamwanja', images: [
+    'https://images.pixieset.com/472938421/c9d4e020ded9a034b580aacf0c153e7f-large.jpg',
+    'https://images.pixieset.com/472938421/394cdf9401447a3b430e9a971a399b0b-large.jpg',
+  ] },
   { name: 'Pst. Daniel and Monica Gitei', image: '' },
   { name: 'Pst. Steve and Patricia Nganya', image: 'https://images.pixieset.com/926531021/3ab940930fd0b89d67459ebf1253158c-medium.jpg' },
   { name: 'Pst Pacifique and Valerine Ukok', image: '' }
@@ -80,8 +84,14 @@ export default function PastoralTeam() {
               {pastors.map((pastor) => (
                 <li key={pastor.name} className="flex items-center gap-4 overflow-hidden rounded-3xl border border-light-outline-variant bg-light-surface-container-lowest p-4 lg:flex-col lg:items-stretch lg:gap-0 lg:p-0">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-light-surface-container text-light-primary lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-none lg:border-b lg:border-light-outline-variant">
-                    {pastor.image ? (
-                      <img src={pastor.image} alt={pastor.name} loading="lazy" style={{ objectPosition: pastor.position || 'center 15%' }} className="h-full w-full object-cover" />
+                    {pastor.images?.length ? (
+                      <div className="grid h-full w-full grid-cols-2 gap-px bg-light-outline-variant">
+                        {pastor.images.map((src, i) => (
+                          <img key={src} src={src} alt={i === 0 ? pastor.name : ''} loading="lazy" style={{ objectPosition: pastor.position || 'center 15%' }} className="h-full w-full object-cover" />
+                        ))}
+                      </div>
+                    ) : pastor.image ? (
+                      <img src={pastor.image} alt={pastor.name} loading="lazy" style={{ objectPosition: pastor.position || 'center 15%', transform: pastor.imageScale ? `scale(${pastor.imageScale})` : undefined, transformOrigin: pastor.imageScale ? pastor.imageOrigin || '40% 42%' : undefined }} className="h-full w-full object-cover" />
                     ) : (
                       <UserRound size={28} aria-hidden="true" />
                     )}
