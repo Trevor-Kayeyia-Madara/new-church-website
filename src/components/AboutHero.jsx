@@ -1,7 +1,7 @@
 import { Camera, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-export default function AboutHero({ title, emphasis, ending, description, photoLabel }) {
+export default function AboutHero({ title, emphasis, ending, description, photoLabel, image }) {
   return (
     <section className="border-b-4 border-brand-gold bg-light-primary-container text-light-on-primary">
       <div className="mx-auto flex max-w-7xl flex-col-reverse gap-0 md:grid md:grid-cols-2 md:items-center md:gap-8 md:px-page-margin md:py-16">
@@ -20,13 +20,21 @@ export default function AboutHero({ title, emphasis, ending, description, photoL
             {description}
           </p>
         </div>
-        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 border-b border-brand-gold/40 bg-brand-maroon p-6 text-center md:aspect-video md:rounded-xl md:border md:border-brand-gold/50">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-brand-gold/60 text-brand-gold-bright">
-            <Camera size={24} aria-hidden="true" />
-          </span>
-          <span className="font-title text-title-md text-light-on-primary">{photoLabel}</span>
-          <span className="font-body text-body-sm text-light-on-primary-container">Photograph to be supplied</span>
-        </div>
+        {image ? (
+          <img
+            src={image}
+            alt={photoLabel}
+            className="aspect-[4/3] w-full border-b border-brand-gold/40 object-cover object-top md:aspect-video md:rounded-xl md:border md:border-brand-gold/50"
+          />
+        ) : (
+          <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 border-b border-brand-gold/40 bg-brand-maroon p-6 text-center md:aspect-video md:rounded-xl md:border md:border-brand-gold/50">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-brand-gold/60 text-brand-gold-bright">
+              <Camera size={24} aria-hidden="true" />
+            </span>
+            <span className="font-title text-title-md text-light-on-primary">{photoLabel}</span>
+            <span className="font-body text-body-sm text-light-on-primary-container">Photograph to be supplied</span>
+          </div>
+        )}
       </div>
     </section>
   )

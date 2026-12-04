@@ -51,6 +51,7 @@ export default function OurJourney() {
             ending=""
             description="The story of our church, from its beginnings in Utawala to today."
             photoLabel="Heritage Photograph"
+            image="https://images.pixieset.com/926531021/da43e32beeaa2646d033564d3eee458a-medium.jpg"
           />
         <section className="border-b border-light-outline-variant bg-light-surface py-10 md:py-20">
           <div className="mx-auto max-w-7xl px-5 md:px-page-margin">

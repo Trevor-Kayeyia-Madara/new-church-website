@@ -28,8 +28,7 @@ function startServer() {
     // that are about to be rendered by React Router.
     serveHandler(req, res, {
       public: distDir,
-      cleanUrls: true,
-      rewrites: [{ source: '/(.*)', destination: '/index.html' }],
+      rewrites: [{ source: '**', destination: '/index.html' }],
     })
   })
 

@@ -10,6 +10,7 @@ const values = [
   { name: 'Fellowship', icon: Users },
   { name: 'Faith', icon: BookOpen },
   { name: 'Wisdom', icon: Lightbulb },
+  { name: 'Excellence', icon: Target }
 ]
 
 export default function MissionVision() {

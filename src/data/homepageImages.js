@@ -147,6 +147,7 @@ export const churchDepartments = [
     name: 'Protocol',
     slug: 'protocol',
     icon: 'ShieldCheck',
+    imgUrl: 'https://images.pixieset.com/926531021/f58a6ab06947fe5b6001e19ece59e9ec-medium.jpg',
     description: 'Supporting our pastors, visiting ministers, and formal church programmes.',
   },
   {

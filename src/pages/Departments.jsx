@@ -1,50 +1,32 @@
 import { Helmet } from 'react-helmet-async'
-import { ArrowRight, Camera, ChevronRight, Coffee, DoorOpen, Shield, ShieldCheck, Video } from 'lucide-react'
+import { ArrowRight, Camera, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { churchDepartments } from '../data/homepageImages'
 
-const departmentIcons = {
-  DoorOpen,
-  ShieldCheck,
-  Shield,
-  Coffee,
-  Video,
-}
-
-function DepartmentCard({ department, index }) {
-  const Icon = departmentIcons[department.icon]
-  const isFeatureCard = index < 3
-
+function DepartmentCard({ department }) {
   return (
     <article
       id={department.slug}
-      className={`flex h-full flex-col overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest ${isFeatureCard ? 'xl:flex-col' : 'xl:flex-row'}`}
+      className="flex h-full flex-col overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest"
     >
-      <div
-        aria-hidden="true"
-        className={`hidden items-center justify-center gap-2 border-light-outline-variant bg-light-surface-container text-light-primary xl:flex ${isFeatureCard ? 'aspect-[16/10] w-full flex-col border-b' : 'min-h-48 w-5/12 shrink-0 flex-col border-r'}`}
-      >
-        <Icon size={22} strokeWidth={1.8} />
-        <span className="font-label text-label-sm text-light-on-surface-variant">
-          {department.name}
-        </span>
-      </div>
-
-      <div className={`flex flex-1 flex-col justify-between gap-gutter-md p-4 md:p-5 xl:p-6 ${isFeatureCard ? '' : 'xl:min-w-0'}`}>
+      {department.imgUrl && (
+        <img
+          src={department.imgUrl}
+          alt={department.name}
+          loading="lazy"
+          className="aspect-[16/10] w-full object-cover object-top"
+        />
+      )}
+      <div className="flex flex-1 flex-col justify-between gap-gutter-md p-4 md:p-5 xl:p-6">
         <div className="flex flex-col gap-gutter-xs">
-          <div className="flex items-start gap-gutter-md">
-            <Icon className="mt-0.5 shrink-0 text-light-primary xl:hidden" size={22} aria-hidden="true" />
-            <div className="min-w-0">
-              <h3 className="font-title text-title-sm text-light-primary xl:text-title-lg">
-                {department.name}
-              </h3>
-              <p className="mt-1 font-body text-body-sm text-light-on-surface-variant md:text-body-md">
-                {department.description}
-              </p>
-            </div>
-          </div>
+          <h3 className="font-title text-title-sm text-light-primary xl:text-title-lg">
+            {department.name}
+          </h3>
+          <p className="font-body text-body-sm text-light-on-surface-variant md:text-body-md">
+            {department.description}
+          </p>
         </div>
 
         <div className="flex items-center justify-end border-t border-light-outline-variant pt-3">
@@ -128,7 +110,7 @@ export default function Departments() {
                         : 'lg:col-span-3'
                   }
                 >
-                  <DepartmentCard department={department} index={index} />
+                  <DepartmentCard department={department} />
                 </div>
               ))}
             </div>

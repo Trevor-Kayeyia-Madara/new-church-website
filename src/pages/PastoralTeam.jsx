@@ -6,17 +6,22 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { homepageImages } from '../data/homepageImages'
 
+// Put photos in public/pastors/ and set `image` (e.g. '/pastors/william-ouna.jpg').
+// Optional `position` adjusts the crop, e.g. 'center 0%' shows more headroom.
 const pastors = [
-  'Pst. William Ouna',
-  'Pst. David and Electina Miyera',
-  'Pst. Denis and Nelly Kirogo',
-  'Pst. James and Olive Theuri',
-  'Pst. Gershon and Phoebe Mwau',
-  'Pst. Charles and Mary',
-  'Pst. Josiah and Lucy Kamau',
-  'Pst. Beatrice and Amos Mwasamwanja',
-  'Pst. Daniel and Monica Gitei',
-  'Pst. Steve and Patricia Nganya',
+  { name: 'Pst. William Ouna', image: '' },
+  { name: 'Pst. David and Electina Miyera', image: '' },
+  { name: 'Pst. Denis and Nelly Kirogo', image: '' },
+  { name: 'Pst. Abubakar Seif', image: 'https://images.pixieset.com/926531021/a9ea14c7545e716c66aa6f8dde10f860-medium.jpg' },
+  { name: 'Pst. James and Olive Theuri', image: '' },
+  { name: 'Pst. Gershon and Phoebe Mwau', image: '' },
+  { name: 'Pst. Anderson and Rose Mureithi', image: '' },
+  { name: 'Pst. Charles and Mary', image: '' },
+  { name: 'Pst. Josiah and Lucy Kamau', image: '' },
+  { name: 'Pst. Beatrice and Amos Mwasamwanja', image: '' },
+  { name: 'Pst. Daniel and Monica Gitei', image: '' },
+  { name: 'Pst. Steve and Patricia Nganya', image: 'https://images.pixieset.com/926531021/3ab940930fd0b89d67459ebf1253158c-medium.jpg' },
+  { name: 'Pst Pacifique and Valerine Ukok', image: '' }
 ]
 
 export default function PastoralTeam() {
@@ -72,11 +77,15 @@ export default function PastoralTeam() {
             <h2 className="font-headline text-[26px] leading-[32px] font-bold text-light-primary md:text-[36px] md:leading-[42px]">Pastoral Team</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {pastors.map((pastor) => (
-                <li key={pastor} className="flex items-center gap-4 overflow-hidden rounded-3xl border border-light-outline-variant bg-light-surface-container-lowest p-4 lg:flex-col lg:items-stretch lg:gap-0 lg:p-0">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-light-surface-container text-light-primary lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-none lg:border-b lg:border-light-outline-variant">
-                    <UserRound size={28} aria-hidden="true" />
+                <li key={pastor.name} className="flex items-center gap-4 overflow-hidden rounded-3xl border border-light-outline-variant bg-light-surface-container-lowest p-4 lg:flex-col lg:items-stretch lg:gap-0 lg:p-0">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-light-surface-container text-light-primary lg:aspect-[4/3] lg:h-auto lg:w-full lg:rounded-none lg:border-b lg:border-light-outline-variant">
+                    {pastor.image ? (
+                      <img src={pastor.image} alt={pastor.name} loading="lazy" style={{ objectPosition: pastor.position || 'center 15%' }} className="h-full w-full object-cover" />
+                    ) : (
+                      <UserRound size={28} aria-hidden="true" />
+                    )}
                   </div>
-                  <h3 className="font-title text-title-md text-light-primary lg:p-5">{pastor}</h3>
+                  <h3 className="font-title text-title-md text-light-primary lg:p-5">{pastor.name}</h3>
                 </li>
               ))}
             </ul>
