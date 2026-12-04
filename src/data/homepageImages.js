@@ -225,13 +225,6 @@ export const footerContact = {
   address: 'Utawala, Nairobi, Kenya',
   phone: '+254 723 102 273',
   email: 'info@dcutawala.org',
-  // Social media accounts - only add verified accounts
-  social: {
-    youtube: null, // To be verified
-    facebook: null, // To be verified
-    instagram: null, // To be verified
-    tiktok: null, // To be verified
-  },
 }
 
 /**

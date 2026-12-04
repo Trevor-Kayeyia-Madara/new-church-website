@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Phone, Mail, MapPin } from 'lucide-react'
 import { footerContact } from '../data/homepageImages'
+import SocialLinks from './SocialLinks'
 
 export default function Footer() {
   return (
@@ -62,28 +63,9 @@ export default function Footer() {
               </p>
             </div>
 
-            {/* Social Media - Only display verified accounts */}
-            <div className="mt-4 flex gap-3">
-              {footerContact.social.youtube && (
-                <a href={footerContact.social.youtube} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-white transition-colors" aria-label="YouTube">
-                  YouTube
-                </a>
-              )}
-              {footerContact.social.facebook && (
-                <a href={footerContact.social.facebook} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-white transition-colors" aria-label="Facebook">
-                  Facebook
-                </a>
-              )}
-              {footerContact.social.instagram && (
-                <a href={footerContact.social.instagram} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-white transition-colors" aria-label="Instagram">
-                  Instagram
-                </a>
-              )}
-              {footerContact.social.tiktok && (
-                <a href={footerContact.social.tiktok} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-white transition-colors" aria-label="TikTok">
-                  TikTok
-                </a>
-              )}
+            <div className="mt-6">
+              <h4 className="text-sm font-bold">Follow us on social media</h4>
+              <SocialLinks variant="dark" directoryLabel="All our links" />
             </div>
           </div>
         </div>

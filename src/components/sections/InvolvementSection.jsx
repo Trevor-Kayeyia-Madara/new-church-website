@@ -1,4 +1,5 @@
 import React from 'react'
+import SocialLinks from '../SocialLinks'
 export default function InvolvementSection() {
   const involvementAreas = [
     {
@@ -82,6 +83,14 @@ export default function InvolvementSection() {
           >
             Contact Us
           </a>
+        </div>
+
+        <div className="flex flex-col gap-gutter-md">
+          <h3 className="font-headline text-headline-md text-light-primary">Stay Connected With Us</h3>
+          <p className="font-body text-body-md text-light-on-surface-variant max-w-2xl">
+            Follow us for church updates, sermons, worship sessions and community activities.
+          </p>
+          <SocialLinks showLabels directoryLabel="Explore all our social channels" />
         </div>
       </div>
     </section>
